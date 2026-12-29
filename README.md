@@ -8,7 +8,7 @@ A generated scheduling model is often accepted because it reaches the known opti
 
 ## Quick start
 
-Tested with Python 3.13 on Linux.
+Tested with Python 3.13 on Linux. `example.py`, `llm_transcribe.py` and `check_paper.py` were also run on Windows.
 
 ```
 git clone https://github.com/RezaManzour/random-objective-probing
