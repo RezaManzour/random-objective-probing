@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite this repository."
+title: "Random-objective probing for scheduling models: Code, data and raw results"
+type: software
+license: MIT
+authors:
+  - family-names: Manzour
+    given-names: Reza
+    affiliation: "Islamic Azad University, North Tehran Branch, Tehran, Iran"
+  - family-names: Shirazi
+    given-names: Matin
+    affiliation: "Islamic Azad University, Science and Research Branch, Tehran, Iran"
+repository-code: "https://github.com/RezaManzour/random-objective-probing"
+date-released: 2026-12-29

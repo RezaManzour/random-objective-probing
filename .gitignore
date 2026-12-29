@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 results/llm_selftest/
+results/summary.pkl
+.ruff_cache/
+paper/
+*.docx

@@ -1,14 +1,36 @@
 # Random-Objective Probing for Scheduling Models
 
+[![CI](https://github.com/RezaManzour/random-objective-probing/actions/workflows/ci.yml/badge.svg)](https://github.com/RezaManzour/random-objective-probing/actions/workflows/ci.yml)
+[![Python 3.12 | 3.13](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)](https://www.python.org/)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Solver: OR-Tools CP-SAT 9.15](https://img.shields.io/badge/solver-OR--Tools%20CP--SAT%209.15-orange)](https://developers.google.com/optimization)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Reza Manzour and Matin Shirazi, Islamic Azad University, Tehran, Iran
 
 Code, data and raw results for the manuscript *"Random-Objective Probing for Detecting Silent Constraint Errors in Scheduling Models"* (prepared for IICAI 2027; not yet peer reviewed).
 
 A generated scheduling model is often accepted because it reaches the known optimal value. A wrong model can pass this test. This repository measures how often that happens and tests a simple addition: give a trusted reference model and the candidate the same random linear objective over start times, and compare the optimal values.
 
+## Main results
+
+| Question | Result |
+|---|---|
+| Faulty models accepted by value matching on one instance | 24.3% (small), 14.6% (medium), 8.8% (large) |
+| Silent constraint errors exposed by ten random probes | 94.6% on small and on medium instances |
+| The same errors exposed by constraint injection (our implementation, ten checks) | 78.7% (small), 63.2% (medium) |
+| Silent constraint errors exposed by three probes at the largest size | 144 of 152 |
+| Correct rewrites rejected | none |
+| Ten fresh instances instead of one | no significant average difference from repeating the value and schedule checks |
+
+![Detection rate against the number of solver calls](docs/fig1.png)
+
+*Detection of the 66 faults on small instances. V: value matching, C: schedule checker, I: constraint injection, RP: random probing.*
+
 ## Quick start
 
-Tested with Python 3.13 on Linux. `example.py`, `llm_transcribe.py` and `check_paper.py` were also run on Windows.
+Every push runs the tests on Linux and Windows with Python 3.12 and 3.13.
 
 ```
 git clone https://github.com/RezaManzour/random-objective-probing
@@ -22,6 +44,8 @@ python stats.py
 python llm_analyze.py
 ```
 
+With [uv](https://docs.astral.sh/uv/) the same works without creating an environment by hand, for example `uv run --directory src python analyze.py`.
+
 These commands recompute the reported numbers from the stored raw results. No GPU is needed.
 
 To compare the paper with the raw results, put the Word file next to this README and run:
@@ -30,7 +54,15 @@ To compare the paper with the raw results, put the Word file next to this README
 python check_paper.py ../IICAI2027_paper.docx
 ```
 
-It recomputes 71 statements and table rows from `results/` and must end with `0 mismatches`. Without a file name it prints the recomputed values.
+It recomputes 78 statements and table rows from `results/` and must end with `0 mismatches`. Without a file name it prints the recomputed values.
+
+## Tests
+
+```
+python -m unittest discover tests
+```
+
+The tests take a few seconds. They check the reference models against the independent checker, check that correct rewrites are never rejected, reproduce the example of the paper, and solve all faults on one small instance per family again to compare the verdicts with the stored ones.
 
 ## Which command produces what
 
@@ -44,6 +76,8 @@ Run everything from `src/`.
 | Table VI, from the stored verdicts | `python llm_analyze.py` |
 | Handwritten versions of the silent LLM errors | `python llm_transcribe.py` |
 | Instance-level equivalence check | `python equiv.py` |
+| Differences when one family is left out | `python sensitivity.py` |
+| Three probes at the largest size (about 10 minutes on 3 cores) | `python large.py` |
 | Weight-range ablation | `python weights.py` |
 | 200 extra probes on the missed cases | `python more.py` |
 | Two-job example | `python example.py` |
@@ -57,6 +91,7 @@ Run everything from `src/`.
 - `src/inject.py`: our own scheduling version of constraint injection, after [arXiv:2606.04816](https://arxiv.org/abs/2606.04816); it is not the original code
 - `src/llm_study.py`: generation and verification of formulations written by LLMs
 - `results/`: raw records; `results/llm/`: the 200 LLM outputs with settings, prompts and verdicts
+- `tests/`: fast checks, also run by GitHub Actions
 - `data/`: FT06 (Fisher and Thompson, 1963) and LA01 to LA10 (Lawrence, 1984), taken from [JSPLIB](https://github.com/tamy0612/JSPLIB)
 
 Fields in `results/*.jsonl`: `f` family, `si` size (0 S, 1 M, 2 L), `seed`, `fault`, `kind`, `st` solver status, `t` time in s, `val_flag` value test rejects, `sol_flag` checker rejects, `probe` = [weights, horizon factor, index, rejects, decided, time], `inj` = [1 feasible / 0 violating, constraint family, rejects, usable, time].
@@ -72,6 +107,14 @@ The outputs come from the 4-bit Unsloth versions of Qwen2.5-Coder-7B-Instruct an
 All 7,290 main records were computed twice. The verdicts of value matching, the schedule checker and all probes were identical in 7,283 records; the other seven, all large instances, hit the solver time limit in the second run on a busier machine. The stored solve times of value matching and probes come from the first run. The injection records come from the second run, after a correction: impossible violations are now redrawn, while the first version skipped them, which put injection at a disadvantage.
 
 Instances, faults and probes are seeded. Verdicts are reproducible as long as solves finish within the time limit; solve times vary by machine. The instances are small and synthetic, the LLM study covers two small models of one family, and passing all probes is evidence and not a proof of correctness.
+
+## Citation
+
+Please cite this repository with the data in [CITATION.cff](CITATION.cff) (button "Cite this repository" on GitHub).
+
+## License
+
+The code and our results are released under the [MIT License](LICENSE). The JSP instances in `data/` come from the cited sources, and the generated code in `results/llm/` is included as research data.
 
 ## Use of AI
 

@@ -1,0 +1,33 @@
+[project]
+name = "random-objective-probing"
+version = "1.0.0"
+description = "Code, data and raw results for random-objective probing of scheduling models"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Reza Manzour" }, { name = "Matin Shirazi" }]
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "ortools==9.15.6755",
+    "pandas==3.1.2",
+    "scipy==1.18.1",
+]
+
+[dependency-groups]
+dev = ["ruff==0.17.8"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["results", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# The analysis scripts share one namespace and use short mathematical names.
+"src/*.py" = ["E402", "E731", "E741", "F403", "F405"]
+"tests/*.py" = ["E402"]
