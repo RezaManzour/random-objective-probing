@@ -20,6 +20,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     from stats import *
 import llm_analyze as LA
 from models import FAULTS
+from table5_ci import table5
 
 C = []  # (place, text that the paper must contain)
 
@@ -119,15 +120,6 @@ c(
     "on {}%, {}%, and {}%.".format(*v("JSP", "U_noov_last_machine")),
 )
 assert not any(r["sol_flag"] for r in BAD if r["kind"] == "over" and not r["val_flag"])
-Fb = [b for b in bt if b["kind"] != "equiv"]
-ac = [b for b in Fb if b["st"] != "to" and not b["val_flag"]]
-und = sum(b["st"] == "to" for b in Fb)
-c(
-    "RQ1",
-    f"Of {len(Fb)} fault and instance pairs, {und} were undecided. V accepted {len(ac)} of the remaining {len(Fb) - und}",
-    f"last machine {sum(b['fault'] == 'U_noov_last_machine' for b in ac)} times",
-    f"between operations {sum(b['fault'] == 'O_gap1' for b in ac)} times",
-)
 c(
     "Abstract",
     f"value matching accepts {acc(sel(0, 'ALL'))} percent",
@@ -211,6 +203,8 @@ for si, sn in ((0, "S"), (1, "M")):
                 + [pc([q(r, b) for r in L]) for b in (1, 3, 10)]
             ),
         )
+for si in (0, 1):
+    c("Table V", "%.1f points [%.1f, %.1f]" % table5(si)["difference"])
 mp = json.load(open("../results/more_probes.json"))
 h = sorted(x[4] for x in mp)
 assert h[0] == 0 < h[1]
@@ -233,6 +227,46 @@ c(
     "RQ2",
     f"{sum(not ok for _, ok in ref)} of the {sum(f == 'JSP' for f, _ in ref)} reference probes",
 )
+# --- published instances
+PO = {"SFJS1": 66, "SFJS2": 107, "SFJS3": 221, "SFJS4": 355, "SFJS5": 119, "SFJS6": 320}
+PO |= {"SFJS7": 397, "SFJS8": 253, "SFJS9": 210, "SFJS10": 516, "MFJS1": 468, "MFJS2": 446}
+PO |= {"MFJS3": 466, "MFJS5": 514} | OPT  # optima proved in the literature
+pub = json.load(open("../results/published.json"))
+assert all(x["ref"] == PO[x["inst"]] for x in pub if x["inst"] in PO) and len(PO) == 25
+c("Setup", "proven optima of 14 FJSP instances")
+for f in ("FJSP", "JSP"):
+    G = [x for x in pub if x["f"] == f]
+    Y = [y for x in G for y in x["faults"]]
+    assert not any(
+        y["value"] or y.get("check") or any(y.get("probe", []) + y.get("inj", []))
+        for y in Y
+        if y["kind"] == "equiv"
+    )
+    Y = [y for y in Y if y["kind"] != "equiv"]
+    dec, passed = [y for y in Y if y["value"] is not None], [y for y in Y if y["value"] is False]
+    cons = [y for y in passed if y["kind"] != "obj"]
+    c("Published", f"V accepted {len(passed)} of {len(dec)} decided pairs")
+    p_, i_ = (sum(any(y[k]) for y in cons) for k in ("probe", "inj"))
+    c_ = sum(y["check"] for y in cons)
+    q = [p[0] for x in G for p in x["probes"]]
+    if f == "FJSP":
+        c("Published", f"solved to optimality on {sum(x['st'] == 'opt' for x in G)} instances")
+        c("Published", f"Of these, {len(cons)} are constraint errors")
+        c("Published", f"Probing exposed {p_}, injection {i_}, and the checker {c_}")
+    else:
+        assert len(cons) == len(passed)
+        c("Published", f"{sum(z != 'opt' for z in q)} of {len(q)} reference probes")
+        c("Published", f"only {p_} of the {len(cons)} errors were exposed")
+        c("Published", f"against {i_} for injection and {c_} for the checker")
+# --- time per candidate
+TM = []
+for s in (0, 1):
+    L = [r for r in RAW if r["si"] == s]
+    tp = [sum(p[5] for p in r["probe"] if p[:2] == ["mixed", 1.25]) for r in L]
+    TM.append([1000 * np.median(tp), 1000 * np.median([sum(x[4] for x in r["inj"]) for r in L])])
+c("Time", f"{TM[0][0]:.0f} ms per candidate on small and {TM[1][0]:.0f} ms on medium")
+c("Time", f"up to {max(p[2] for b in bt for p in b['probe']):.1f} s")
+c("Time", f"against {TM[0][1]:.0f} ms and {TM[1][1]:.0f} ms for ten injection checks")
 # --- leaving out one family
 d = [[LOFO[s, "rop", "inj", f] for f in FAMS] for s in (0, 1)]
 assert all(x[1] > 0 for y in d for x in y)

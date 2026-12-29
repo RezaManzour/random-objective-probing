@@ -255,7 +255,7 @@ def _jsp(f, I, x, H, M):
 
 def _fjsp(f, I, x, H, M):
     n, m, J = I["n"], I["m"], I["jobs"]
-    K = m
+    K = len(J[0])  # operations per job
     S = {}
     E = {}
     A = {}
@@ -478,10 +478,11 @@ def check(f, I, v):
 
     if f in ("JSP", "JSPWT", "FJSP"):
         J = I["jobs"]
+        K = len(J[0])  # operations per job
         mc = {q: [] for q in range(m)}
         end = {}
         for j in range(n):
-            for k in range(m):
+            for k in range(K):
                 if f == "FJSP":
                     q = [q for q in J[j][k] if v["a", j, k, q]]
                     if len(q) != 1:
@@ -501,7 +502,7 @@ def check(f, I, v):
                     bad.add("release")
         for q in mc:
             ov(mc[q], "noov")
-        L = [end[j, m - 1] for j in range(n)]
+        L = [end[j, K - 1] for j in range(n)]
         return bad, (
             sum(I["w"][j] * max(0, L[j] - I["d"][j]) for j in range(n)) if f == "JSPWT" else max(L)
         )

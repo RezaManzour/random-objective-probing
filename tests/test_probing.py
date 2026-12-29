@@ -13,6 +13,7 @@ SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")
 os.chdir(SRC)
 sys.path.insert(0, SRC)
 from models import FAULTS, build, check, gen
+from published import load_fjsp
 from run import SIZES, schedule_end
 from verify import direction, solve
 
@@ -57,6 +58,14 @@ class TestModels(unittest.TestCase):
                 self.assertEqual(solve(rewrite)[1], value)
                 for w in weights:
                     self.assertEqual(solve(rewrite, w, horizon)[1], solve(ref, w, horizon)[1])
+
+    def test_published_fjsp_optima(self):
+        optima = [66, 107, 221, 355, 119, 320, 397, 253, 210, 516]
+        for i, value in enumerate(optima, 1):
+            inst = load_fjsp(f"../data/fattahi/SFJS{i}.fjs")
+            _, found, schedule, _ = solve(build("FJSP", inst))
+            errors, objective = check("FJSP", inst, schedule)
+            self.assertEqual((found, objective, bool(errors)), (value, value, False))
 
     def test_example_of_the_paper(self):
         """Job 1: A for 1, then B for 2. Job 2: B for 2, then A for 4."""

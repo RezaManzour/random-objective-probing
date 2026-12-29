@@ -1,0 +1,6446 @@
+[
+{
+"f": "FJSP",
+"inst": "MFJS1",
+"st": "opt",
+"ref": 468,
+"t": 0.022,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+false,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.013
+],
+[
+"opt",
+0.1
+],
+[
+"opt",
+0.02
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "MFJS10",
+"st": "to",
+"ref": null,
+"t": 60.005,
+"faults": [],
+"probes": []
+},
+{
+"f": "FJSP",
+"inst": "MFJS2",
+"st": "opt",
+"ref": 446,
+"t": 0.016,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+true,
+false,
+true,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.004
+],
+[
+"opt",
+0.005
+],
+[
+"opt",
+0.018
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "MFJS3",
+"st": "opt",
+"ref": 466,
+"t": 0.029,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+true,
+true
+],
+"inj": [
+true,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.204
+],
+[
+"opt",
+0.012
+],
+[
+"opt",
+0.432
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "MFJS4",
+"st": "opt",
+"ref": 554,
+"t": 0.147,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.281
+],
+[
+"opt",
+0.237
+],
+[
+"opt",
+0.185
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "MFJS5",
+"st": "opt",
+"ref": 514,
+"t": 0.071,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.215
+],
+[
+"opt",
+0.187
+],
+[
+"opt",
+0.484
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "MFJS6",
+"st": "opt",
+"ref": 634,
+"t": 0.093,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+null,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+null,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+null,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.017
+],
+[
+"opt",
+0.092
+],
+[
+"opt",
+0.275
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "MFJS7",
+"st": "opt",
+"ref": 879,
+"t": 0.777,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+null,
+false,
+false,
+false,
+false,
+false,
+null,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+null,
+false,
+false,
+false,
+false,
+false,
+null,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+null,
+false,
+false,
+false,
+false,
+false,
+null,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+11.167
+],
+[
+"opt",
+53.541
+],
+[
+"opt",
+4.125
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "MFJS8",
+"st": "opt",
+"ref": 884,
+"t": 1.566,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+false
+],
+"inj": [
+false,
+false,
+null,
+false,
+null,
+false,
+null,
+false,
+null,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+false
+],
+"inj": [
+false,
+false,
+null,
+false,
+null,
+false,
+null,
+false,
+null,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+false
+],
+"inj": [
+false,
+false,
+null,
+false,
+null,
+false,
+null,
+false,
+null,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.004
+],
+[
+"opt",
+9.051
+],
+[
+"opt",
+18.607
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "MFJS9",
+"st": "opt",
+"ref": 1055,
+"t": 28.753,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "to",
+"value": null
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.024
+],
+[
+"to",
+60.003
+],
+[
+"to",
+60.004
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS1",
+"st": "opt",
+"ref": 66,
+"t": 0.001,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+true,
+false,
+false
+]
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+true
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.001
+],
+[
+"opt",
+0.001
+],
+[
+"opt",
+0.004
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS10",
+"st": "opt",
+"ref": 516,
+"t": 0.005,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+false,
+true
+],
+"inj": [
+false,
+false,
+true,
+false,
+false,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.003
+],
+[
+"opt",
+0.005
+],
+[
+"opt",
+0.012
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS2",
+"st": "opt",
+"ref": 107,
+"t": 0.001,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+true
+]
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+true,
+false,
+false
+]
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+false,
+true
+],
+"inj": [
+false,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+true,
+true
+],
+"inj": [
+true,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": false,
+"check": false
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.007
+],
+[
+"opt",
+0.008
+],
+[
+"opt",
+0.008
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS3",
+"st": "opt",
+"ref": 221,
+"t": 0.002,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+false,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.002
+],
+[
+"opt",
+0.001
+],
+[
+"opt",
+0.001
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS4",
+"st": "opt",
+"ref": 355,
+"t": 0.002,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+true,
+false,
+true
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+false
+],
+"inj": [
+true,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+false,
+true
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.001
+],
+[
+"opt",
+0.003
+],
+[
+"opt",
+0.002
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS5",
+"st": "opt",
+"ref": 119,
+"t": 0.002,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+false
+],
+"inj": [
+true,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.004
+],
+[
+"opt",
+0.002
+],
+[
+"opt",
+0.002
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS6",
+"st": "opt",
+"ref": 320,
+"t": 0.004,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+true,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+true,
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.002
+],
+[
+"opt",
+0.003
+],
+[
+"opt",
+0.002
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS7",
+"st": "opt",
+"ref": 397,
+"t": 0.002,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+true
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+false,
+true,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+false,
+true
+],
+"inj": [
+true,
+false,
+false,
+false,
+false,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+false,
+true
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": false,
+"check": false
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.002
+],
+[
+"opt",
+0.002
+],
+[
+"opt",
+0.002
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS8",
+"st": "opt",
+"ref": 253,
+"t": 0.005,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+false,
+true
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.003
+],
+[
+"opt",
+0.003
+],
+[
+"opt",
+0.003
+]
+]
+},
+{
+"f": "FJSP",
+"inst": "SFJS9",
+"st": "opt",
+"ref": 210,
+"t": 0.005,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_prec_min_duration",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+false,
+true,
+true
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+true,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_drop_alternative",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_balance",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+true,
+true,
+true
+],
+"inj": [
+false,
+false,
+true,
+false,
+true,
+false,
+false,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_max_duration",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.005
+],
+[
+"opt",
+0.003
+],
+[
+"opt",
+0.005
+]
+]
+},
+{
+"f": "JSP",
+"inst": "ft06",
+"st": "opt",
+"ref": 55,
+"t": 0.011,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+false,
+false,
+true
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "inf",
+"value": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+false,
+false,
+false
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"opt",
+0.056
+],
+[
+"opt",
+0.024
+],
+[
+"opt",
+0.586
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la01",
+"st": "opt",
+"ref": 666,
+"t": 0.057,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "inf",
+"value": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.026
+],
+[
+"to",
+60.003
+],
+[
+"to",
+60.004
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la02",
+"st": "opt",
+"ref": 655,
+"t": 0.34,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.051
+],
+[
+"to",
+60.005
+],
+[
+"to",
+60.003
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la03",
+"st": "opt",
+"ref": 597,
+"t": 0.09,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "inf",
+"value": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.094
+],
+[
+"to",
+60.005
+],
+[
+"to",
+60.003
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la04",
+"st": "opt",
+"ref": 590,
+"t": 0.434,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "inf",
+"value": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.003
+],
+[
+"to",
+60.006
+],
+[
+"to",
+60.008
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la05",
+"st": "opt",
+"ref": 593,
+"t": 0.007,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+null,
+true,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+true,
+null
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "inf",
+"value": true
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+false,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.008
+],
+[
+"opt",
+36.985
+],
+[
+"to",
+60.004
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la06",
+"st": "opt",
+"ref": 926,
+"t": 0.006,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.002
+],
+[
+"to",
+60.003
+],
+[
+"to",
+60.004
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la07",
+"st": "opt",
+"ref": 890,
+"t": 0.136,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+true,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.003
+],
+[
+"to",
+60.004
+],
+[
+"to",
+60.003
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la08",
+"st": "opt",
+"ref": 863,
+"t": 0.173,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.004
+],
+[
+"to",
+60.004
+],
+[
+"to",
+60.002
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la09",
+"st": "opt",
+"ref": 951,
+"t": 0.007,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.032
+],
+[
+"to",
+60.032
+],
+[
+"to",
+60.004
+]
+]
+},
+{
+"f": "JSP",
+"inst": "la10",
+"st": "opt",
+"ref": 958,
+"t": 0.156,
+"faults": [
+{
+"fault": "U_prec_last",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_first",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_prec_start",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_last_machine",
+"kind": "under",
+"st": "opt",
+"value": false,
+"check": true,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "U_noov_last_job",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "U_noov_adjacent",
+"kind": "under",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "O_nowait",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "O_job_order",
+"kind": "over",
+"st": "opt",
+"value": true,
+"check": false
+},
+{
+"fault": "O_gap1",
+"kind": "over",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false,
+true,
+false
+]
+},
+{
+"fault": "O_bigM",
+"kind": "over",
+"st": "to",
+"value": null
+},
+{
+"fault": "B_cmax_last_job",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_cmax_start",
+"kind": "obj",
+"st": "opt",
+"value": true,
+"check": true
+},
+{
+"fault": "B_sum_completion",
+"kind": "obj",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_pairwise",
+"kind": "equiv",
+"st": "to",
+"value": null
+},
+{
+"fault": "E_redundant",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+{
+"fault": "E_cmax_all",
+"kind": "equiv",
+"st": "opt",
+"value": false,
+"check": false,
+"probe": [
+null,
+null,
+null
+],
+"inj": [
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+],
+"probes": [
+[
+"to",
+60.003
+],
+[
+"to",
+60.004
+],
+[
+"to",
+60.005
+]
+]
+}
+]

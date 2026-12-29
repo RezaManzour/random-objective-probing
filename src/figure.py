@@ -26,12 +26,12 @@ plt.rcParams.update(
 )
 O, _ = pickle.load(open("../results/summary.pkl", "rb"))
 B = (1, 2, 4, 6, 8, 10)
-fig, ax = plt.subplots(2, 1, figsize=(3.4, 3.75), sharex=True, layout="constrained")
+fig, ax = plt.subplots(2, 1, figsize=(3.4, 3.4), sharex=True, layout="constrained")
 S = {
-    "value": ("#6B6B6B", ":", "s", "V"),
-    "check": ("#B35900", "--", "^", "V+C"),
-    "inj": ("#2A7F9E", "-.", "D", "V+I"),
-    "rop": ("#3B2A8C", "-", "o", "V+RP"),
+    "value": ("#6B6B6B", ":", "s", "V: value matching"),
+    "check": ("#B35900", "--", "^", "V+C: + schedule checker"),
+    "inj": ("#2A7F9E", "-.", "D", "V+I: + constraint injection"),
+    "rop": ("#3B2A8C", "-", "o", "V+RP: + random probes"),
 }
 
 
@@ -61,8 +61,8 @@ for k, m, fl in (
     line(ax[0], k, m, fl)
 for k, m in (("value", "value"), ("check", "check"), ("inj", "injm"), ("rop", "ropm")):
     line(ax[1], k, m)
-ax[0].set_title("(a) One fixed instance", loc="left")
-ax[1].set_title("(b) Fresh instances", loc="left")
+ax[0].set_title("(a) All calls on one fixed instance", loc="left")
+ax[1].set_title("(b) Fresh instances: a new one per call or pair of calls", loc="left")
 for a in ax:
     a.set_ylim(66, 101)
     a.set_yticks([70, 80, 90, 100])
@@ -72,6 +72,6 @@ for a in ax:
 ax[1].set_xlabel("Candidate solver calls per model")
 ax[1].set_xticks(B)
 h, l = ax[0].get_legend_handles_labels()
-fig.legend(h, l, loc="outside lower center", ncols=4, columnspacing=1.2, handlelength=2.6)
+fig.legend(h, l, loc="outside lower center", ncols=2, columnspacing=1.2, handlelength=2.6)
 os.makedirs("../paper", exist_ok=True)
 fig.savefig("../paper/fig1.png", dpi=600)

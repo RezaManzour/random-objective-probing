@@ -60,11 +60,12 @@ def neg(f, I, rng, fam, H, tl=10):
                 M.add_cumulative(iv, [I["dem"][i][q] for i in range(n)], I["cap"][q])
         iface = S
     else:
-        S = {(j, k): M.new_int_var(0, H, "") for j in range(n) for k in range(m)}
+        K = m if f == "SDST" else len(I["jobs"][0])  # operations per job
+        S = {(j, k): M.new_int_var(0, H, "") for j in range(n) for k in range(K)}
         mach = {q: [] for q in range(m)}
         P = {}
         for j in range(n):
-            for k in range(m):
+            for k in range(K):
                 if f == "FJSP":
                     al = I["jobs"][j][k]
                     q = rng.choice(list(al))
@@ -77,7 +78,7 @@ def neg(f, I, rng, fam, H, tl=10):
                 else:
                     q, P[j, k] = I["jobs"][j][k]
                 mach[q].append((j, k))
-        pre = [((j, k), (j, k + 1)) for j in range(n) for k in range(m - 1)]
+        pre = [((j, k), (j, k + 1)) for j in range(n) for k in range(K - 1)]
         prs = [(q, a, b) for q in mach for a, b in combinations(mach[q], 2) if a[0] != b[0]]
         g = (lambda q, a, b: I["setup"][q][a[0]][b[0]]) if f == "SDST" else (lambda q, a, b: 0)
         el = {

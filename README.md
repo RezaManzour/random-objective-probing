@@ -21,6 +21,8 @@ A generated scheduling model is often accepted because it reaches the known opti
 | Silent constraint errors exposed by ten random probes | 94.6% on small and on medium instances |
 | The same errors exposed by constraint injection (our implementation, ten checks) | 78.7% (small), 63.2% (medium) |
 | Silent constraint errors exposed by three probes at the largest size | 144 of 152 |
+| 39 silent constraint errors on 20 published FJSP instances (three probes, ten injection checks) | probing 31, injection 29, checker 7 |
+| 13 silent constraint errors on 11 published JSP instances | probing 3 (29 of 33 reference probes hit the 60 s limit), injection 7, checker 7 |
 | Correct rewrites rejected | none |
 | Ten fresh instances instead of one | no significant average difference from repeating the value and schedule checks |
 
@@ -54,7 +56,7 @@ To compare the paper with the raw results, put the Word file next to this README
 python check_paper.py ../IICAI2027_paper.docx
 ```
 
-It recomputes 78 statements and table rows from `results/` and must end with `0 mismatches`. Without a file name it prints the recomputed values.
+It recomputes 89 statements and table rows from `results/` and must end with `0 mismatches`. Without a file name it prints the recomputed values.
 
 ## Tests
 
@@ -62,7 +64,7 @@ It recomputes 78 statements and table rows from `results/` and must end with `0 
 python -m unittest discover tests
 ```
 
-The tests take a few seconds. They check the reference models against the independent checker, check that correct rewrites are never rejected, reproduce the example of the paper, and solve all faults on one small instance per family again to compare the verdicts with the stored ones.
+The tests take a few seconds. They check the reference models against the independent checker, check that correct rewrites are never rejected, reproduce the example of the paper and ten published FJSP optima, and solve all faults on one small instance per family again to compare the verdicts with the stored ones.
 
 ## Which command produces what
 
@@ -71,12 +73,14 @@ Run everything from `src/`.
 | Paper item | Command |
 |---|---|
 | Tables III and IV, Fig. 1 numbers, ablation, solve times | `python analyze.py` |
-| Significance tests, Table V, published JSP instances | `python stats.py` |
+| Significance tests, Table V, main results on published JSP instances | `python stats.py` |
+| Intervals for the comparison in Table V | `python table5_ci.py` |
 | Fig. 1 (run `analyze.py` first; written to `paper/fig1.png`) | `python figure.py` |
 | Table VI, from the stored verdicts | `python llm_analyze.py` |
 | Handwritten versions of the silent LLM errors | `python llm_transcribe.py` |
 | Instance-level equivalence check | `python equiv.py` |
 | Differences when one family is left out | `python sensitivity.py` |
+| Value test, checker, probes and injection on 31 published instances (up to an hour; finished instances in `results/published.json` are kept) | `python published.py` |
 | Three probes at the largest size (about 10 minutes on 3 cores) | `python large.py` |
 | Weight-range ablation | `python weights.py` |
 | 200 extra probes on the missed cases | `python more.py` |
@@ -92,7 +96,7 @@ Run everything from `src/`.
 - `src/llm_study.py`: generation and verification of formulations written by LLMs
 - `results/`: raw records; `results/llm/`: the 200 LLM outputs with settings, prompts and verdicts
 - `tests/`: fast checks, also run by GitHub Actions
-- `data/`: FT06 (Fisher and Thompson, 1963) and LA01 to LA10 (Lawrence, 1984), taken from [JSPLIB](https://github.com/tamy0612/JSPLIB)
+- `data/`: FT06 (Fisher and Thompson, 1963) and LA01 to LA10 (Lawrence, 1984), taken from [JSPLIB](https://github.com/tamy0612/JSPLIB); `data/fattahi/`: 20 flexible job shop instances of Fattahi et al. (2007), taken from [PyJobShop/instances](https://github.com/PyJobShop/instances) (MIT, license included)
 
 Fields in `results/*.jsonl`: `f` family, `si` size (0 S, 1 M, 2 L), `seed`, `fault`, `kind`, `st` solver status, `t` time in s, `val_flag` value test rejects, `sol_flag` checker rejects, `probe` = [weights, horizon factor, index, rejects, decided, time], `inj` = [1 feasible / 0 violating, constraint family, rejects, usable, time].
 
@@ -106,7 +110,7 @@ The outputs come from the 4-bit Unsloth versions of Qwen2.5-Coder-7B-Instruct an
 
 All 7,290 main records were computed twice. The verdicts of value matching, the schedule checker and all probes were identical in 7,283 records; the other seven, all large instances, hit the solver time limit in the second run on a busier machine. The stored solve times of value matching and probes come from the first run. The injection records come from the second run, after a correction: impossible violations are now redrawn, while the first version skipped them, which put injection at a disadvantage.
 
-Instances, faults and probes are seeded. Verdicts are reproducible as long as solves finish within the time limit; solve times vary by machine. The instances are small and synthetic, the LLM study covers two small models of one family, and passing all probes is evidence and not a proof of correctness.
+Instances, faults and probes are seeded. Verdicts are reproducible as long as solves finish within the time limit; solve times vary by machine. Most instances are small and synthetic, probes often reach the time limit on job shops with ten or more jobs, the LLM study covers two small models of one family, and passing all probes is evidence and not a proof of correctness.
 
 ## Citation
 
@@ -114,7 +118,7 @@ Please cite this repository with the data in [CITATION.cff](CITATION.cff) (butto
 
 ## License
 
-The code and our results are released under the [MIT License](LICENSE). The JSP instances in `data/` come from the cited sources, and the generated code in `results/llm/` is included as research data.
+The code and our results are released under the [MIT License](LICENSE). The published instances in `data/` come from the cited sources, and the generated code in `results/llm/` is included as research data.
 
 ## Use of AI
 
