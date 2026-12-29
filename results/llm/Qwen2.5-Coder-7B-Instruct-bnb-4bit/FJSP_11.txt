@@ -1,0 +1,46 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = []
+    end_times = []
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            machine = list(inst["jobs"][j][k].keys())[0]
+            duration = inst["jobs"][j][k][machine]
+            
+            start_var = model.NewIntVar(0, horizon, f's{j}_{k}')
+            ends_var = model.NewIntVar(0, horizon, f'e{j}_{k}')
+            model.Add(ends_var == start_var + duration)
+            
+            starts[("s", j, k)] = start_var
+            
+            durations.append(duration)
+            end_times.append(ends_var)
+    
+    for q in range(m):
+        for j in range(n):
+            for k in range(len(inst["jobs"][j])-1):
+                next_k = k + 1
+                machine_q_j_k = model.NewBoolVar(f'a_{q}_{j}_{k}')
+                machine_q_j_next_k = model.NewBoolVar(f'a_{q}_{j}_{next_k}')
+                
+                model.Add(starts[("s", j, next_k)] >= starts[("s", j, k)] + durations[k]).OnlyEnforceIf(machine_q_j_k)
+                model.Add(starts[("s", j, next_k)] <= starts[("s", j, k)] + durations[k]).OnlyEnforceIf(~machine_q_j_k)
+                
+                model.Add(starts[("s", j, next_k)] >= starts[("s", j, k+1)] + durations[next_k]).OnlyEnforceIf(machine_q_j_next_k)
+                model.Add(starts[("s", j, next_k)] <= starts[("s", j, k+1)] + durations[next_k]).OnlyEnforceIf(~machine_q_j_next_k)
+    
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    model.AddMaxEquality(makespan, end_times)
+    
+    return model, starts, makespan
+```

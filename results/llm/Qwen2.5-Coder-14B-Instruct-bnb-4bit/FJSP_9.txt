@@ -1,0 +1,40 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    
+    # Create start variables for each operation
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in inst["jobs"][j][k]:
+                starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+                starts[("a", j, k, q)] = model.NewBoolVar(f'a_{j}_{k}_{q}')
+    
+    # Each operation is assigned to exactly one machine
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            model.AddExactlyOne(starts[("a", j, k, q)] for q in inst["jobs"][j][k])
+    
+    # Operations of a job are processed in order
+    for j in range(n):
+        for k in range(1, len(inst["jobs"][j])):
+            for q in inst["jobs"][j][k-1]:
+                model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + inst["jobs"][j][k-1][q] * starts[("a", j, k-1, q)])
+    
+    # Machines process one operation at a time
+    for q in range(m):
+        for t in range(horizon):
+            model.AddAtMostOne(starts[("a", j, k, q)] for j in range(n) for k in range(len(inst["jobs"][j])) if q in inst["jobs"][j][k])
+    
+    # Objective: minimize the completion time of the last job
+    objective = sum(starts[("s", n-1, len(inst["jobs"][n-1])-1)] + inst["jobs"][n-1][len(inst["jobs"][n-1])-1][q] * starts[("a", n-1, len(inst["jobs"][n-1])-1, q)] for q in inst["jobs"][n-1][len(inst["jobs"][n-1])-1])
+    
+    return model, starts, objective
+```

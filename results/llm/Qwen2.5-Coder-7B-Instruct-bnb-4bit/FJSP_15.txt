@@ -1,0 +1,40 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = max(max(max(job[k].values() for k in range(len(job))) for job in inst["jobs"]) for _ in range(n))
+    
+    starts = {}
+    objectives = []
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            machine = list(inst["jobs"][j][k].keys())[0]
+            duration = inst["jobs"][j][k][machine]
+            
+            start_var = model.NewIntVar(0, horizon, f's_{j}_{k}')
+            end_var = model.NewIntVar(0, horizon, f'e_{j}_{k}')
+            model.Add(end_var == start_var + duration)
+            
+            starts[(f's', j, k)] = start_var
+            
+            for q in range(m):
+                choice_var = model.NewBoolVar(f'a_{j}_{k}_{q}')
+                model.Add(start_var <= end_var).OnlyEnforceIf(choice_var)
+                model.Add(start_var >= end_var - horizon * (1 - choice_var)).OnlyEnforceIf(choice_var.Not())
+                
+                if q == 0:
+                    model.Add(choice_var == 1)
+                else:
+                    model.Add(choice_var <= sum(choice_var for _, _, r in starts.keys() if r < q and model.IsLessOrEqual(starts[(_, _, r)], end_var)))
+                    
+                objectives.append(end_var * choice_var)
+                
+    objective = model.Sum(objectives)
+    
+    return model, starts, objective
+```

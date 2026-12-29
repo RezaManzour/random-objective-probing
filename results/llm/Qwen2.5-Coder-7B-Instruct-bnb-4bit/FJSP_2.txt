@@ -1,0 +1,30 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+            if k > 0:
+                prev_machine = inst["jobs"][j][k-1]
+                next_operation_start = starts[("s", j, k)]
+                prev_operation_end = starts[("s", j, k-1)] + sum(model.NewBoolVar(f'a_{j}_{k-1}_{q}') * inst["jobs"][j][k-1].get(q, 0) for q in range(m))
+                model.Add(next_operation_start >= prev_operation_end)
+    
+    objectives = []
+    for j in range(n):
+        last_operation_end = starts[("s", j, len(inst["jobs"][j])-1)]
+        objectives.append(last_operation_end)
+    
+    objective = model.NewIntVar(0, horizon, 'objective')
+    model.AddMaxEquality(objective, objectives)
+    
+    return model, starts, objective
+```

@@ -1,0 +1,44 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    # Create start variables
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[j, k] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+    
+    # Add constraints
+    for j in range(n):
+        job = inst["jobs"][j]
+        for k in range(len(job) - 1):
+            machine, duration = job[k]
+            next_machine, next_duration = job[k + 1]
+            model.Add(starts[j, k] + duration <= starts[j, k + 1])
+    
+    for machine in range(m):
+        for j in range(n):
+            for k in range(len(inst["jobs"][j])):
+                job = inst["jobs"][j]
+                if job[k][0] == machine:
+                    if k > 0:
+                        model.Add(starts[j, k] >= starts[j, k - 1] + job[k - 1][1])
+                    for j2 in range(n):
+                        for k2 in range(len(inst["jobs"][j2])):
+                            if job2[k2][0] == machine and (j != j2 or k != k2):
+                                model.Add(starts[j, k] + job[k][1] <= starts[j2, k2] + job2[k2][1] * (1 - model.NewBoolVar(f'excl_{j}_{k}_{j2}_{k2}')))
+                                model.Add(starts[j, k] >= starts[j2, k2] + job2[k2][1] - horizon * model.NewBoolVar(f'excl_{j}_{k}_{j2}_{k2}'))
+    
+    # Objective: minimize the completion time of the last job
+    last_job = n - 1
+    last_operation = len(inst["jobs"][last_job]) - 1
+    objective = starts[last_job, last_operation] + inst["jobs"][last_job][last_operation][1]
+    
+    return model, starts, objective
+```

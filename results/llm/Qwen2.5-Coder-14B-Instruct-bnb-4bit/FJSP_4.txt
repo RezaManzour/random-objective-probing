@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    objective = []
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    starts[("a", j, k, q)] = model.NewBoolVar(f"a_{j}_{k}_{q}")
+                    
+            s = model.NewIntVar(0, horizon, f"s_{j}_{k}")
+            starts[("s", j, k)] = s
+            objective.append(s)
+            
+            if k > 0:
+                model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + inst["jobs"][j][k-1][list(inst["jobs"][j][k-1].keys())[0]])
+            
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    model.Add(starts[("s", j, k)] == starts[("a", j, k, q)] * inst["jobs"][j][k][q])
+                else:
+                    model.Add(starts[("a", j, k, q)] == 0)
+    
+    for q in range(m):
+        for t in range(horizon):
+            model.Add(sum(starts[("a", j, k, q)] for j in range(n) for k in range(len(inst["jobs"][j])) if q in inst["jobs"][j][k]) <= 1)
+    
+    return model, starts, sum(objective)
+```

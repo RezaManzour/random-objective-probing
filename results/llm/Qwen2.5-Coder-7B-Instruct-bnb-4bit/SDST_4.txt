@@ -1,0 +1,33 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n, m = inst["n"], inst["m"]
+    p = inst["p"]
+    setup = inst["setup"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = []
+    
+    for q in range(m):
+        for j in range(n):
+            starts[(j, q)] = model.NewIntVar(0, horizon, f'start_{j}_{q}')
+        
+        duration_q = model.NewIntVar(0, horizon, f'duration_q_{q}')
+        model.Add(sum(p[j][q] * model.NewBoolVar() for j in range(n)) <= duration_q)
+        durations.append(duration_q)
+        
+        if q > 0:
+            for j in range(n):
+                for k in range(j + 1, n):
+                    setup_time = setup[q][j][k]
+                    model.Add(starts[(j, q)] >= starts[(k, q - 1)] + p[k][q - 1] + setup_time)
+    
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    model.AddMaxEquality(makespan, durations)
+    
+    return model, starts, makespan
+```

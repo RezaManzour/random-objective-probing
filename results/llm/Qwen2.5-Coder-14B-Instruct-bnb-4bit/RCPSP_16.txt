@@ -1,0 +1,45 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    horizon = inst["horizon"]
+    m = inst["m"]
+    d = inst["d"]
+    succ = inst["succ"]
+    cap = inst["cap"]
+    dem = inst["dem"]
+    
+    # Create start variables for each activity
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    
+    # Define the end times of each activity
+    ends = {i: starts[i] + d[i] for i in range(n)}
+    
+    # Ensure activities do not overlap in terms of resource usage
+    for q in range(m):
+        # Create a list to store the resource usage at each time point
+        resource_usage = [0] * (horizon + 1)
+        
+        # For each activity, add its resource usage to the appropriate time points
+        for i in range(n):
+            for t in range(starts[i].solution_value(), ends[i].solution_value()):
+                resource_usage[t] += dem[i][q]
+        
+        # Ensure resource usage does not exceed capacity at any time point
+        for t in range(horizon + 1):
+            model.Add(resource_usage[t] <= cap[q])
+    
+    # Ensure activities follow the successor constraints
+    for i in range(n):
+        for j in succ[i]:
+            model.Add(starts[j] >= ends[i])
+    
+    # Objective: minimize the project completion time
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    model.AddMaxEquality(makespan, [ends[i] for i in range(n)])
+    
+    return model, starts, makespan
+```

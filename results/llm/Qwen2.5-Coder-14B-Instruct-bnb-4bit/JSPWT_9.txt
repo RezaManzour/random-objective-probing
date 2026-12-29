@@ -1,0 +1,53 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    
+    starts = {}
+    
+    # Create start variables for each operation
+    for j in range(n):
+        for k, (machine, duration) in enumerate(jobs[j]):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+    
+    # Add constraints for release dates
+    for j in range(n):
+        model.Add(starts[(j, 0)] >= r[j])
+    
+    # Add constraints for processing order within jobs
+    for j in range(n):
+        for k in range(len(jobs[j]) - 1):
+            machine, duration = jobs[j][k]
+            next_machine, next_duration = jobs[j][k + 1]
+            model.Add(starts[(j, k + 1)] >= starts[(j, k)] + duration)
+    
+    # Add constraints for no overlap on machines
+    for machine in range(m):
+        intervals = []
+        for j in range(n):
+            for k, (m, duration) in enumerate(jobs[j]):
+                if m == machine:
+                    interval = model.NewIntervalVar(starts[(j, k)], duration, f'interval_{j}_{k}')
+                    intervals.append(interval)
+        model.AddNoOverlap(intervals)
+    
+    # Create objective: minimize weighted tardiness
+    objective = cp_model.LinearExpr(0)
+    for j in range(n):
+        completion_time = starts[(j, len(jobs[j]) - 1)] + jobs[j][-1][1]
+        tardiness = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        model.Add(tardiness == cp_model.MaxExpr(completion_time - d[j], 0))
+        objective += w[j] * tardiness
+    
+    return model, starts, objective
+```

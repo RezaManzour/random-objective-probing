@@ -1,0 +1,39 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    objective = []
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    starts[("a", j, k, q)] = model.NewBoolVar(f"a_{j}_{k}_{q}")
+                else:
+                    starts[("a", j, k, q)] = model.NewIntVar(0, 0, f"a_{j}_{k}_{q}")
+            
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f"s_{j}_{k}")
+            model.Add(starts[("s", j, k)] >= 0)
+            model.Add(starts[("s", j, k)] <= horizon)
+            
+            if k > 0:
+                model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + inst["jobs"][j][k-1][list(inst["jobs"][j][k-1].keys())[0]])
+            
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    model.Add(starts[("s", j, k)] == starts[("s", j, k-1)] + inst["jobs"][j][k][q]).OnlyEnforceIf(starts[("a", j, k, q)])
+                else:
+                    model.Add(starts[("s", j, k)] != starts[("s", j, k-1)] + inst["jobs"][j][k][q]).OnlyEnforceIf(starts[("a", j, k, q)].Not())
+                
+                model.Add(sum([starts[("a", j, k, q)] for q in range(m)]) == 1)
+    
+    objective = starts[("s", n-1, len(inst["jobs"][n-1])-1)]
+    
+    return model, starts, objective
+```

@@ -1,0 +1,55 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    horizon = inst["horizon"]
+    
+    # Variables
+    starts = {}
+    end_times = {}
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(jobs[j]):
+            start = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            ends = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            starts[(j, k)] = start
+            end_times[(j, k)] = ends
+            
+            # Ensure the job starts after its release date
+            model.Add(start >= r[j])
+            
+            # Link start and end times
+            model.Add(ends == start + duration)
+            
+            # Precedence constraints within the same job
+            if k > 0:
+                model.Add(starts[(j, k)] >= end_times[(j, k-1)])
+                
+            # Machine capacity constraints
+            for other_j in range(n):
+                for other_k, (other_machine, other_duration) in enumerate(jobs[other_j]):
+                    if other_j != j or other_k != k:
+                        if machine == other_machine:
+                            model.Add(starts[(j, k)] >= end_times[(other_j, other_k)] - horizon * (1 - model.NewBoolVar(f'x_{j}_{k}_{other_j}_{other_k}')))
+                            model.Add(end_times[(j, k)] <= starts[(other_j, other_k)] - horizon * (1 - model.NewBoolVar(f'y_{j}_{k}_{other_j}_{other_k}')))
+                            model.Add(starts[(j, k)] >= starts[(other_j, other_k)] + other_duration - horizon * model.NewBoolVar(f'z_{j}_{k}_{other_j}_{other_k}'))
+                            model.Add(end_times[(j, k)] <= end_times[(other_j, other_k)] + duration - horizon * model.NewBoolVar(f'w_{j}_{k}_{other_j}_{other_k}'))
+    
+    # Objective: Minimize weighted tardiness
+    tardiness = [model.NewIntVar(0, horizon, f'tardiness_{j}') for j in range(n)]
+    for j in range(n):
+        model.Add(tardiness[j] == end_times[(j, len(jobs[j])-1)] - d[j]).OnlyEnforceIf(end_times[(j, len(jobs[j])-1)] > d[j])
+        model.Add(tardiness[j] == 0).OnlyEnforceIf(end_times[(j, len(jobs[j])-1)] <= d[j])
+    
+    objective = sum(w[j] * tardiness[j] for j in range(n))
+    
+    return model, starts, objective
+```

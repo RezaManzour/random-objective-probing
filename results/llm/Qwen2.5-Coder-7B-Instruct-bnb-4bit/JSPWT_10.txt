@@ -1,0 +1,34 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n, m = inst["n"], inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    ends = {}
+    tardiness = {}
+    weights = {}
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f"start_{j}_{k}")
+            durations[(j, k)] = inst["jobs"][j][k][1]
+            ends[(j, k)] = model.NewIntVar(0, horizon, f"end_{j}_{k}")
+            tardiness[(j, k)] = model.NewIntVar(0, horizon, f"tardiness_{j}_{k}")
+            weights[(j, k)] = inst["w"][j]
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            model.Add(starts[(j, k)] + durations[(j, k)] == ends[(j, k)])
+            model.Add(ends[(j, k)] <= ends[(j, len(inst["jobs"][j]) - 1)])
+            model.Add(starts[(j, k)] >= inst["r"][j])
+            model.Add(tardiness[(j, k)] >= ends[(j, k)] - inst["d"][j])
+    
+    total_tardiness = model.NewIntVar(0, horizon * n, "total_tardiness")
+    model.Add(total_tardiness == sum(weights[(j, k)] * tardiness[(j, k)] for j in range(n) for k in range(len(inst["jobs"][j]))))
+    
+    return model, starts, total_tardiness
+```

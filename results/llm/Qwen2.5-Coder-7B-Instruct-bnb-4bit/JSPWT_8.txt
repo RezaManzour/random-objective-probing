@@ -1,0 +1,37 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = []
+    end_times = []
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            start_var = model.NewIntVar(0, horizon, f"start_{j}_{k}")
+            starts[(j, k)] = start_var
+            durations.append(duration)
+            end_time = model.NewIntVar(0, horizon, f"end_{j}_{k}")
+            end_times.append(end_time)
+            
+            # Operation j,k starts after the last operation of job j or after its release date
+            if k == 0:
+                model.Add(start_var >= inst["r"][j])
+            else:
+                prev_end = model.NewIntVar(0, horizon, f"prev_end_{j}_{k-1}")
+                model.Add(prev_end == starts[(j, k-1)] + durations[k-1])
+                model.Add(start_var >= prev_end)
+                
+            # Operation j,k ends after it starts and runs for the specified duration
+            model.Add(end_time == start_var + duration)
+    
+    total_tardiness = sum(max(end - inst["d"][j], 0) * inst["w"][j] for end in end_times)
+    
+    return model, starts, total_tardiness
+```

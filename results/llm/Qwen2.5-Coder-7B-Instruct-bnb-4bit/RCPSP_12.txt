@@ -1,0 +1,31 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    horizon = inst["horizon"]
+    
+    starts = {}
+    ends = {}
+    demands = {q: [] for q in range(inst["m"])}
+    
+    for i in range(inst["n"]):
+        starts[i] = model.NewIntVar(0, horizon, f"start_{i}")
+        ends[i] = model.NewIntVar(0, horizon, f"end_{i}")
+        
+        model.Add(ends[i] == starts[i] + inst["d"][i])
+        
+        for q in range(inst["m"]):
+            demands[q].append(model.NewIntVar(0, inst["cap"][q], f"demand_{i}_{q}"))
+            model.Add(demands[q][-1] == starts[i] * inst["dem"][i][q])
+    
+    completion_time = model.NewIntVar(0, horizon, "completion_time")
+    model.Add(completion_time == max([ends[i] for i in range(inst["n"])]))
+    
+    for q in range(inst["m"]):
+        model.Add(sum(demands[q]) <= inst["cap"][q])
+    
+    objective = completion_time
+    
+    return model, starts, objective
+```

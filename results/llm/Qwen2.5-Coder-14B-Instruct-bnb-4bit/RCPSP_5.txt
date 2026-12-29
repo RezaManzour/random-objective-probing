@@ -1,0 +1,39 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    horizon = inst["horizon"]
+    
+    # Create start variables for each activity
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    
+    # Ensure activities finish within the horizon
+    for i in range(n):
+        model.Add(starts[i] + inst["d"][i] <= horizon)
+    
+    # Respect precedence constraints
+    for i in range(n):
+        for j in inst["succ"][i]:
+            model.Add(starts[j] >= starts[i] + inst["d"][i])
+    
+    # Respect resource constraints
+    for q in range(inst["m"]):
+        for t in range(horizon + 1):
+            demand_at_t = sum(
+                inst["dem"][i][q] for i in range(n)
+                if starts[i] <= t and starts[i] + inst["d"][i] > t
+            )
+            model.Add(demand_at_t <= inst["cap"][q])
+    
+    # Objective: minimize the project completion time
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    for i in range(n):
+        model.Add(makespan >= starts[i] + inst["d"][i])
+    
+    objective = makespan
+    
+    return model, starts, objective
+```

@@ -1,0 +1,41 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    # Create start variables
+    starts = {i: model.NewIntVar(0, inst["horizon"], f'start_{i}') for i in range(inst["n"])}
+    
+    # Create duration variables
+    durations = {i: model.NewIntVar(0, inst["d"][i], f'duration_{i}') for i in range(inst["n"])}
+    
+    # Create end variables
+    ends = {i: model.NewIntVar(0, inst["horizon"], f'end_{i}') for i in range(inst["n"])}
+    
+    # Create resource usage variables
+    resource_usage = {
+        q: [model.NewIntVar(0, inst["cap"][q], f'resource_{q}_{i}') 
+            for i in range(inst["n"])] for q in range(inst["m"])
+    }
+    
+    # Set up constraints
+    for i in range(inst["n"]):
+        model.Add(ends[i] == starts[i] + durations[i])
+        
+    for i in range(inst["n"]):
+        for j in inst["succ"][i]:
+            model.Add(starts[j] >= ends[i])
+            
+    for q in range(inst["m"]):
+        for i in range(inst["n"]):
+            model.Add(resource_usage[q][i] == durations[i] * inst["dem"][i][q])
+            
+        model.Add(sum(resource_usage[q]) <= inst["cap"][q])
+    
+    # Minimise project completion time
+    objective = model.NewIntVar(0, inst["horizon"], 'objective')
+    model.Add(objective == max([ends[i] for i in range(inst["n"])], key=lambda x: x))
+    
+    return model, starts, objective
+```

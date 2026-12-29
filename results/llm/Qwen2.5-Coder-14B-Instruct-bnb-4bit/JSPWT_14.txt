@@ -1,0 +1,57 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    end_times = {}
+    
+    # Create variables for start times
+    for j in range(n):
+        for k, (machine, duration) in enumerate(jobs[j]):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            end_times[(j, k)] = starts[(j, k)] + duration
+    
+    # Ensure operations are performed in order and respect release dates
+    for j in range(n):
+        for k in range(len(jobs[j]) - 1):
+            model.Add(starts[(j, k + 1)] >= end_times[(j, k)])
+        model.Add(starts[(j, 0)] >= r[j])
+    
+    # Ensure no two operations on the same machine overlap
+    for machine in range(m):
+        for t in range(horizon):
+            operations = []
+            for j in range(n):
+                for k, (m_id, duration) in enumerate(jobs[j]):
+                    if m_id == machine:
+                        operations.append((starts[(j, k)], duration))
+            for i in range(len(operations)):
+                for j in range(i + 1, len(operations)):
+                    s1, d1 = operations[i]
+                    s2, d2 = operations[j]
+                    model.Add(s1 + d1 <= s2).OnlyEnforceIf(s1 + d1 <= s2)
+                    model.Add(s2 + d2 <= s1).OnlyEnforceIf(s2 + d2 <= s1)
+    
+    # Calculate tardiness and objective
+    tardiness = []
+    for j in range(n):
+        job_end_time = end_times[(j, len(jobs[j]) - 1)]
+        tardiness_j = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        model.Add(tardiness_j == job_end_time - d[j]).OnlyEnforceIf(job_end_time > d[j])
+        model.Add(tardiness_j == 0).OnlyEnforceIf(job_end_time <= d[j])
+        tardiness.append(tardiness_j * w[j])
+    
+    objective = sum(tardiness)
+    
+    return model, starts, objective
+```

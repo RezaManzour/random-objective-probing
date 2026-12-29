@@ -1,0 +1,31 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    end_times = {}
+    
+    for j in range(n):
+        for q in range(m):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{q}')
+            starts[(j, q)] = start_var
+            end_time = start_var + inst["p"][j][q]
+            if q > 0:
+                setup_time = model.NewIntVar(0, horizon, f'setup_{j}_{q}')
+                model.Add(setup_time == inst["setup"][q-1][j][j])
+                end_time += setup_time
+            end_times[(j, q)] = end_time
+    
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    for j in range(n):
+        model.Add(makespan >= end_times[(j, m-1)])
+    
+    objective = makespan
+    
+    return model, starts, objective
+```

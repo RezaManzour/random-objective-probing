@@ -1,0 +1,37 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    setups = {}
+    
+    for j in range(n):
+        for q in range(m):
+            starts[(j, q)] = model.NewIntVar(0, horizon, f'start_{j}_{q}')
+            durations[(j, q)] = model.NewIntVar(0, horizon, f'duration_{j}_{q}')
+            
+            if q > 0:
+                setup_time = inst["setup"][q][j]
+                prev_job = j - 1
+                prev_machine = q - 1
+                setups[(j, q)] = model.NewIntVar(0, horizon, f'setup_{j}_{q}')
+                
+                model.Add(starts[(j, q)] >= starts[(prev_job, prev_machine)] + durations[(prev_job, prev_machine)] + setup_time)
+    
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    
+    for q in range(m):
+        max_start = model.NewIntVar(0, horizon, f'max_start_q{q}')
+        model.AddMaxEquality(max_start, [starts[(j, q)] + durations[(j, q)] for j in range(n)])
+        
+        model.Add(makespan >= max_start)
+    
+    return model, starts, makespan
+```

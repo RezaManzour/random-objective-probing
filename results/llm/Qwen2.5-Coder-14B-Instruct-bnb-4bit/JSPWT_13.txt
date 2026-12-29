@@ -1,0 +1,52 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    end_times = {}
+    
+    # Create start variables for each operation
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            machine, duration = inst["jobs"][j][k]
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+            if k == 0:
+                end_times[(j, k)] = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+                model.Add(end_times[(j, k)] == start_var + duration)
+                model.Add(start_var >= inst["r"][j])
+            else:
+                end_times[(j, k)] = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+                model.Add(end_times[(j, k)] == start_var + duration)
+                model.Add(start_var >= end_times[(j, k-1)])
+    
+    # Ensure no two operations on the same machine overlap
+    for machine in range(m):
+        for j1 in range(n):
+            for k1 in range(len(inst["jobs"][j1])):
+                if inst["jobs"][j1][k1][0] == machine:
+                    for j2 in range(j1 + 1, n):
+                        for k2 in range(len(inst["jobs"][j2])):
+                            if inst["jobs"][j2][k2][0] == machine:
+                                model.Add(starts[(j1, k1)] + inst["jobs"][j1][k1][1] <= starts[(j2, k2)]).OnlyEnforceIf(starts[(j1, k1)] + inst["jobs"][j1][k1][1] > starts[(j2, k2)])
+                                model.Add(starts[(j2, k2)] + inst["jobs"][j2][k2][1] <= starts[(j1, k1)]).OnlyEnforceIf(starts[(j2, k2)] + inst["jobs"][j2][k2][1] > starts[(j1, k1)])
+    
+    # Calculate tardiness and create objective
+    tardiness_vars = []
+    for j in range(n):
+        last_operation_end = end_times[(j, len(inst["jobs"][j]) - 1)]
+        tardiness = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        model.Add(tardiness == last_operation_end - inst["d"][j]).OnlyEnforceIf(last_operation_end > inst["d"][j])
+        model.Add(tardiness == 0).OnlyEnforceIf(last_operation_end <= inst["d"][j])
+        tardiness_vars.append(tardiness)
+    
+    objective = sum(inst["w"][j] * tardiness_vars[j] for j in range(n))
+    
+    return model, starts, objective
+```

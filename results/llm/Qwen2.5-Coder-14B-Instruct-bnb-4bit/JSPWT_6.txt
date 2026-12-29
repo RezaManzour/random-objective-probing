@@ -1,0 +1,42 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    m = inst["m"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    horizon = inst["horizon"]
+
+    starts = {}
+    end_times = {}
+
+    for j in range(n):
+        for k, (machine, duration) in enumerate(jobs[j]):
+            start = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start
+            end = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            end_times[(j, k)] = end
+            model.Add(start >= r[j])
+            model.Add(end == start + duration)
+            if k > 0:
+                model.Add(start >= end_times[(j, k-1)])
+            for other_j in range(n):
+                if other_j != j:
+                    for other_k, (other_machine, other_duration) in enumerate(jobs[other_j]):
+                        if other_machine == machine:
+                            other_start = starts[(other_j, other_k)]
+                            model.AddConflict(start <= other_start - other_duration)
+                            model.AddConflict(other_start <= start - duration)
+
+    tardiness = [model.NewIntVar(0, horizon, f'tardiness_{j}') for j in range(n)]
+    for j in range(n):
+        model.Add(tardiness[j] == max(0, end_times[(j, len(jobs[j])-1)] - d[j]))
+
+    objective = sum(w[j] * tardiness[j] for j in range(n))
+
+    return model, starts, objective
+```

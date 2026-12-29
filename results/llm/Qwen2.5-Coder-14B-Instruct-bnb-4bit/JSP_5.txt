@@ -1,0 +1,33 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+            
+            if k > 0:
+                prev_machine, prev_duration = inst["jobs"][j][k-1]
+                model.Add(start_var >= starts[(j, k-1)] + prev_duration)
+            
+            for j2 in range(n):
+                if j != j2:
+                    for k2, (machine2, duration2) in enumerate(inst["jobs"][j2]):
+                        if machine == machine2:
+                            model.Add(start_var + duration <= starts[(j2, k2)] + model.NewBoolVar(f'overlap_{j}_{k}_{j2}_{k2}'))
+                            model.Add(starts[(j, k)] + duration <= start_var + model.NewBoolVar(f'overlap_{j2}_{k2}_{j}_{k}'))
+    
+    completion_times = [starts[(j, len(inst["jobs"][j])-1)] + inst["jobs"][j][-1][1] for j in range(n)]
+    objective = sum(completion_times)
+    
+    return model, starts, objective
+```

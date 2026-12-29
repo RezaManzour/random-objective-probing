@@ -1,0 +1,29 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    horizon = inst["horizon"]
+    succ = inst["succ"]
+    cap = inst["cap"]
+    dem = inst["dem"]
+    d = inst["d"]
+
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    
+    # Ensure that the successor activities start after the predecessor finishes
+    for i in range(n):
+        for j in succ[i]:
+            model.Add(starts[j] >= starts[i] + d[i])
+    
+    # Ensure that resource constraints are satisfied
+    for q in range(len(cap)):
+        for t in range(horizon):
+            usage = sum(dem[i][q] for i in range(n) if starts[i] <= t and starts[i] + d[i] > t)
+            model.Add(usage <= cap[q])
+    
+    objective = sum(d[i] for i in range(n)) + starts[n-1]
+    
+    return model, starts, objective
+```

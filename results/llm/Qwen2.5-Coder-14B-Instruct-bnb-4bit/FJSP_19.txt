@@ -1,0 +1,46 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    objective = model.NewIntVar(0, horizon, "objective")
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in inst["jobs"][j][k]:
+                # Create a Boolean variable for each possible machine assignment
+                starts[("a", j, k, q)] = model.NewBoolVar(f'a_{j}_{k}_{q}')
+            
+            # Create an IntVar for the start time of each operation
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+    
+    # Each operation is assigned to exactly one machine
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            model.Add(sum(starts[("a", j, k, q)] for q in inst["jobs"][j][k]) == 1)
+    
+    # Ensure operations are processed in order
+    for j in range(n):
+        for k in range(1, len(inst["jobs"][j])):
+            model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + sum(
+                starts[("a", j, k-1, q)] * inst["jobs"][j][k-1][q] for q in inst["jobs"][j][k-1]))
+    
+    # Machine processing constraints
+    for q in range(m):
+        for t in range(horizon):
+            model.Add(sum(starts[("a", j, k, q)] for j in range(n) for k in range(len(inst["jobs"][j])) 
+                           if starts[("s", j, k)] <= t and starts[("s", j, k)] + inst["jobs"][j][k][q] > t) <= 1)
+    
+    # Minimize the completion time of the last job
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            model.Add(objective >= starts[("s", j, k)] + sum(
+                starts[("a", j, k, q)] * inst["jobs"][j][k][q] for q in inst["jobs"][j][k]))
+    
+    return model, starts, objective
+```

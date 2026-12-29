@@ -1,0 +1,46 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    horizon = inst["horizon"]
+    n = inst["n"]
+    m = inst["m"]
+    jobs = inst["jobs"]
+    
+    starts = {}
+    durations = {}
+    end_times = {}
+    
+    for j in range(n):
+        for k in range(len(jobs[j])):
+            for q in jobs[j][k]:
+                start_var = model.NewIntVar(0, horizon, f's_{j}_{k}')
+                assign_var = model.NewBoolVar(f'a_{j}_{k}_{q}')
+                
+                starts[("s", j, k)] = start_var
+                starts[("a", j, k, q)] = assign_var
+                
+                durations[(j, k, q)] = jobs[j][k][q]
+                end_time_var = model.NewIntVar(0, horizon, f'e_{j}_{k}_{q}')
+                end_times[(j, k, q)] = end_time_var
+                
+                model.Add(end_time_var == start_var + durations[(j, k, q)])
+                
+                if k > 0:
+                    prev_end_time_var = end_times[(j, k - 1, None)]
+                    model.Add(start_var >= prev_end_time_var)
+                
+                if q < len(jobs[j][k]) - 1:
+                    next_start_var = starts[("s", j, k + 1)]
+                    model.Add(next_start_var >= end_time_var)
+                
+                model.Add(assign_var * start_var == start_var)
+                model.Add(assign_var * end_time_var == end_time_var)
+    
+    objective = model.NewIntVar(0, horizon, 'objective')
+    model.AddMaxEquality(objective, [end_times[(j, len(jobs[j]) - 1, None)] for j in range(n)])
+    
+    return model, starts, objective
+```

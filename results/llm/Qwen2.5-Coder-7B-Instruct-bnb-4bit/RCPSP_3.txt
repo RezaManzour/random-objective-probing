@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    # Create start variables for each activity
+    starts = {i: model.NewIntVar(0, inst["horizon"], f'start_{i}') for i in range(inst["n"])}
+    
+    # Create duration variables for each activity
+    durations = [model.NewIntVar(d, d, f'duration_{i}') for i, d in enumerate(inst["d"])]
+    
+    # Create end variables for each activity
+    ends = {i: model.NewIntVar(0, inst["horizon"], f'end_{i}') for i in range(inst["n"])}
+    
+    # Set up the constraints
+    for i in range(inst["n"]):
+        model.Add(ends[i] == starts[i] + durations[i])
+    
+    for succ in inst["succ"]:
+        for i in succ:
+            model.Add(starts[i] >= ends[inst["succ"][i][0]])
+    
+    # Resource constraints
+    resource_vars = {}
+    for q in range(inst["m"]):
+        resource_vars[q] = model.NewIntVar(0, sum(inst["cap"][q]), f'resource_{q}')
+        for i in range(inst["n"]):
+            model.Add(resource_vars[q] <= starts[i] * inst["dem"][i][q] + ends[i] * (inst["cap"][q] - inst["dem"][i][q]))
+    
+    # Objective: minimize the maximum end time
+    objective = model.NewIntVar(0, inst["horizon"], 'objective')
+    for i in range(inst["n"]):
+        model.Add(end_time <= ends[i])
+    model.AddMaxEquality(objective, end_times)
+    
+    return model, starts, objective
+```

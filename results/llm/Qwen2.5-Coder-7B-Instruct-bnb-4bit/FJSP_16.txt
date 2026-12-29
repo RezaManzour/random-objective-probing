@@ -1,0 +1,35 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    jobs = inst["jobs"]
+    horizon = max(max(sum(jobs[j][k].values() for k in range(len(jobs[j]))) for j in range(n)), inst["horizon"])
+    
+    starts = {}
+    alternatives = {}
+    
+    for j in range(n):
+        for k in range(len(jobs[j])):
+            durations = {q: jobs[j][k][q] for q in jobs[j][k]}
+            machine_vars = [model.NewIntVar(0, horizon, f"s_{j}_{k}") for _ in range(m)]
+            alternative_vars = [model.NewBoolVar(f"a_{j}_{k}_{q}") for q in range(m)]
+            
+            for q, duration in durations.items():
+                model.Add(machine_vars[q] == starts[("s", j, k)] + duration)
+                model.Add(alternatives[q] == 1)
+                model.Add(starts[(f"a_{j}_{k}", q)] == machine_vars[q])
+                
+            model.Add(sum(alternatives.values()) == 1)
+            
+            starts[(f"s", j, k)] = model.NewIntVar(0, horizon, f"start_{j}_{k}")
+            model.Add(starts[(f"s", j, k)] == sum(starts[(f"a_{j}_{k}", q)] * alternatives[q] for q in range(m)))
+    
+    objective_var = model.NewIntVar(0, horizon, "objective")
+    model.Add(objective_var >= starts[(f"s", n-1, len(jobs[n-1])-1)])
+    
+    return model, starts, objective_var
+```

@@ -1,0 +1,43 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n, m = inst["n"], inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    objectives = []
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            # Start variable for operation k of job j
+            start_var = model.NewIntVar(0, horizon, f"s_{j}_{k}")
+            starts[(f"s", j, k)] = start_var
+            
+            # Duration of operation k of job j on its assigned machine
+            durations = [inst["jobs"][j][k][machine] for machine in inst["jobs"][j][k]]
+            
+            # Boolean variables indicating which machine is chosen
+            machine_vars = []
+            for q in range(m):
+                machine_var = model.NewBoolVar(f"a_{j}_{k}_{q}")
+                machine_vars.append(machine_var)
+                
+                # Constraint: Only one machine can be chosen for the operation
+                model.Add(sum([machine_var]) == 1)
+                
+                # Objective: Minimize the completion time of the last job
+                model.Add(start_var + sum([durations[i] * machine_vars[i] for i in range(m)]) <= model.NewIntVar(0, horizon, f"completion_time_{j}_{k}"))
+                objectives.append(model.NewIntVar(0, horizon, f"objective_{j}_{k}"))
+                model.Add(objectives[-1] == start_var + sum([durations[i] * machine_vars[i] for i in range(m)]))
+    
+    # The completion time of the last job
+    max_completion_time = model.NewIntVar(0, horizon, "max_completion_time")
+    model.Add(max_completion_time >= objectives[0])
+    for obj in objectives[1:]:
+        model.Add(max_completion_time >= obj)
+    
+    return model, starts, max_completion_time
+```

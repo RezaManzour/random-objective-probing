@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    m = inst["m"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    horizon = inst["horizon"]
+
+    starts = {}
+    end_times = {}
+
+    for j in range(n):
+        for k in range(len(jobs[j])):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+            end_times[(j, k)] = start_var + jobs[j][k][1]
+            if k > 0:
+                model.Add(start_var >= end_times[(j, k-1)])
+            if j > 0:
+                model.Add(start_var >= end_times[(j-1, len(jobs[j-1])-1)])
+
+    for j in range(n):
+        model.Add(starts[(j, 0)] >= r[j])
+
+    tardiness_vars = [model.NewIntVar(0, horizon, f'tardiness_{j}') for j in range(n)]
+    for j in range(n):
+        model.Add(tardiness_vars[j] == end_times[(j, len(jobs[j])-1)] - d[j]).OnlyEnforceIf(end_times[(j, len(jobs[j])-1)] > d[j])
+        model.Add(tardiness_vars[j] == 0).OnlyEnforceIf(end_times[(j, len(jobs[j])-1)] <= d[j])
+
+    objective = sum(w[j] * tardiness_vars[j] for j in range(n))
+
+    return model, starts, objective
+```

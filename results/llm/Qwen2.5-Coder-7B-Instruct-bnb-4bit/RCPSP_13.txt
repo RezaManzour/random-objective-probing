@@ -1,0 +1,31 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    horizon = max(sum(durations) for durations in zip(*[inst["d"]]))
+    
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    ends = {i: starts[i] + inst["d"][i] for i in range(n)}
+    
+    objectives = [ends[i] for i in range(n)]
+    objective = model.NewIntVar(0, horizon, 'objective')
+    model.AddMaxEquality(objective, objectives)
+    
+    resources = {}
+    for q in range(inst["m"]):
+        capacities = {i: model.NewIntVar(0, inst["cap"][q], f'capacity_{q}_{i}') for i in range(n)}
+        model.Add(capacities[0] == 0)
+        for i in range(1, n):
+            model.Add(capacities[i] <= capacities[i-1] + inst["dem"][i-1][q])
+        resources[q] = capacities
+    
+    for i in range(n):
+        if inst["succ"][i]:
+            for j in inst["succ"][i]:
+                model.Add(starts[j] >= ends[i])
+    
+    return model, starts, objective
+```

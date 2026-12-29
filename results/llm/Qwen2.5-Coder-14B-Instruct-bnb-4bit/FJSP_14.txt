@@ -1,0 +1,35 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    objective = []
+    
+    # Create start variables for each operation
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+                    starts[("a", j, k, q)] = model.NewBoolVar(f'a_{j}_{k}_{q}')
+                    duration = inst["jobs"][j][k][q]
+                    model.Add(starts[("s", j, k)] + duration <= horizon)
+                    
+                    if k > 0:
+                        model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + inst["jobs"][j][k-1][q])
+                    
+                    objective.append(starts[("a", j, k, q)] * starts[("s", j, k)])
+    
+    # Ensure each operation is assigned to exactly one machine
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            model.AddExactlyOne([starts[("a", j, k, q)] for q in range(m)])
+    
+    return model, starts, sum(objective)
+```

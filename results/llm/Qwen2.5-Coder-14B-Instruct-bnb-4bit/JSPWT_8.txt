@@ -1,0 +1,57 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    # Create start variables for each operation
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+    
+    # Precedence constraints for each job
+    for j in range(n):
+        for k in range(1, len(inst["jobs"][j])):
+            machine, duration = inst["jobs"][j][k]
+            prev_machine, prev_duration = inst["jobs"][j][k-1]
+            model.Add(starts[(j, k)] >= starts[(j, k-1)] + prev_duration)
+    
+    # Release date constraints
+    for j in range(n):
+        model.Add(starts[(j, 0)] >= inst["r"][j])
+    
+    # No overlap constraints for machines
+    for machine in range(m):
+        for j in range(n):
+            for k in range(len(inst["jobs"][j])):
+                if inst["jobs"][j][k][0] == machine:
+                    for j2 in range(n):
+                        for k2 in range(len(inst["jobs"][j2])):
+                            if inst["jobs"][j2][k2][0] == machine and (j != j2 or k != k2):
+                                end_time_jk = starts[(j, k)] + inst["jobs"][j][k][1]
+                                end_time_j2k2 = starts[(j2, k2)] + inst["jobs"][j2][k2][1]
+                                model.Add(end_time_jk <= starts[(j2, k2)]) \
+                                     .OnlyEnforceIf(starts[(j, k)] + inst["jobs"][j][k][1] > starts[(j2, k2)])
+                                model.Add(end_time_j2k2 <= starts[(j, k)]) \
+                                     .OnlyEnforceIf(starts[(j2, k2)] + inst["jobs"][j2][k2][1] > starts[(j, k)])
+    
+    # Tardiness calculation
+    tardiness_vars = [model.NewIntVar(0, horizon, f'tardiness_{j}') for j in range(n)]
+    for j in range(n):
+        job_due_date = inst["d"][j]
+        job_weight = inst["w"][j]
+        job_operations = inst["jobs"][j]
+        last_operation_end = starts[(j, len(job_operations) - 1)] + job_operations[-1][1]
+        model.Add(tardiness_vars[j] == max(0, last_operation_end - job_due_date))
+    
+    # Objective: minimize weighted sum of tardiness
+    objective = sum(inst["w"][j] * tardiness_vars[j] for j in range(n))
+    
+    return model, starts, objective
+```

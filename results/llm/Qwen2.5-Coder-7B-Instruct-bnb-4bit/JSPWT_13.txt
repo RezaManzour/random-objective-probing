@@ -1,0 +1,39 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n, m = inst["n"], inst["m"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    horizon = max(max(op[1] for op in job) for job in jobs)
+    
+    starts = {}
+    durations = []
+    for j in range(n):
+        for k, (machine, duration) in enumerate(jobs[j]):
+            start_var = model.NewIntVar(0, horizon - duration, f"start_{j}_{k}")
+            starts[(j, k)] = start_var
+            durations.append(duration)
+    
+    end_times = [[None]*m for _ in range(n)]
+    for j in range(n):
+        for k, (machine, duration) in enumerate(jobs[j]):
+            if k == 0:
+                end_times[j][machine-1] = starts[(j, k)] + duration
+            else:
+                prev_end = max(end_times[j][:machine-1])
+                end_times[j][machine-1] = model.NewIntVar(prev_end + duration, horizon, f"end_{j}_{k}")
+                model.Add(starts[(j, k)] >= prev_end + duration)
+    
+    tardiness_vars = [model.NewIntVar(0, float('inf'), f"tardiness_{j}") for j in range(n)]
+    for j in range(n):
+        model.Add(tardiness_vars[j] >= end_times[j][-1] - d[j])
+    
+    objective_expr = sum(w[j] * tardiness_vars[j] for j in range(n))
+    
+    return model, starts, objective_expr
+```

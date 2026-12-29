@@ -1,0 +1,42 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    horizon = inst["horizon"]
+    n = inst["n"]
+    m = inst["m"]
+    
+    # Create start variables
+    starts = {i: model.NewIntVar(0, horizon, f"start_{i}") for i in range(n)}
+    
+    # Create duration variables
+    durations = {i: model.NewIntVar(0, horizon - starts[i], f"dur_{i}") for i in range(n)}
+    
+    # Set durations based on given data
+    for i in range(n):
+        durations[i].SetToConstant(inst["d"][i])
+    
+    # Add precedence constraints
+    for i in range(n):
+        for succ in inst["succ"].get(i, []):
+            model.Add(starts[succ] >= starts[i] + durations[i])
+    
+    # Create consumption variables
+    consumptions = {(i, q): model.NewIntVar(0, inst["cap"][q], f"cons_{i}_{q}") for i in range(n) for q in range(m)}
+    
+    # Add capacity constraints
+    for q in range(m):
+        total_consumption = sum(consumptions[i, q] for i in range(n))
+        model.Add(total_consumption <= inst["cap"][q])
+    
+    # Calculate completion times
+    completion_times = {i: starts[i] + durations[i] for i in range(n)}
+    
+    # Minimize the maximum completion time
+    objective = model.NewIntVar(0, horizon, "objective")
+    model.AddMaxEquality(objective, [completion_times[i] for i in range(n)])
+    
+    return model, starts, objective
+```

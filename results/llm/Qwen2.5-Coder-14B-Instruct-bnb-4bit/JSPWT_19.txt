@@ -1,0 +1,57 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    m = inst["m"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    horizon = inst["horizon"]
+
+    # Create start variables
+    starts = {}
+    for j in range(n):
+        for k in range(len(jobs[j])):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+
+    # Add constraints for release dates
+    for j in range(n):
+        model.Add(starts[(j, 0)] >= r[j])
+
+    # Add precedence constraints within jobs
+    for j in range(n):
+        for k in range(len(jobs[j]) - 1):
+            model.Add(starts[(j, k + 1)] >= starts[(j, k)] + jobs[j][k][1])
+
+    # Add no-overlap constraints between jobs on the same machine
+    for i in range(m):
+        intervals = []
+        for j in range(n):
+            for k in range(len(jobs[j])):
+                if jobs[j][k][0] == i:
+                    machine = jobs[j][k][0]
+                    duration = jobs[j][k][1]
+                    end = starts[(j, k)] + duration
+                    intervals.append((starts[(j, k)], end))
+        
+        for t in range(len(intervals)):
+            for s in range(t + 1, len(intervals)):
+                model.Add(intervals[t][1] <= intervals[s][0]).OnlyEnforceIf(intervals[t][1] > intervals[s][0])
+                model.Add(intervals[s][1] <= intervals[t][0]).OnlyEnforceIf(intervals[s][1] > intervals[t][0])
+
+    # Define tardiness variables
+    tardiness = [model.NewIntVar(0, horizon, f'tardiness_{j}') for j in range(n)]
+
+    # Add tardiness constraints
+    for j in range(n):
+        model.Add(tardiness[j] == starts[(j, len(jobs[j]) - 1)] + jobs[j][-1][1] - d[j]).OnlyEnforceIf(starts[(j, len(jobs[j]) - 1)] + jobs[j][-1][1] > d[j])
+        model.Add(tardiness[j] == 0).OnlyEnforceIf(starts[(j, len(jobs[j]) - 1)] + jobs[j][-1][1] <= d[j])
+
+    # Define objective
+    objective = sum(w[j] * tardiness[j] for j in range(n))
+
+    return model, starts, objective
+```

@@ -1,0 +1,49 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    horizon = inst["horizon"]
+    n = inst["n"]
+    m = inst["m"]
+    
+    # Create start variables
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+    
+    # Create assignment variables
+    assignments = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    assignments[(j, k, q)] = model.NewBoolVar(f'a_{j}_{k}_{q}')
+    
+    # Add constraints
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            model.Add(starts[("s", j, k)] + inst["jobs"][j][k].get(0) <= starts[("s", j, k+1)]) \
+                 .OnlyEnforceIf(assignments[(j, k, 0)])
+            for q in range(1, len(inst["jobs"][j][k])):
+                model.Add(starts[("s", j, k)] + inst["jobs"][j][k].get(q-1) <= starts[("s", j, k+1)]) \
+                     .OnlyEnforceIf(assignments[(j, k, q)])
+    
+    for q in range(m):
+        durations = []
+        for j in range(n):
+            for k in range(len(inst["jobs"][j])):
+                if q in inst["jobs"][j][k]:
+                    durations.append(starts[("s", j, k)] + inst["jobs"][j][k].get(q))
+        model.Add(sum(durations) == sum(model.Sum([assignments[(j, k, q)] * starts[("s", j, k)] for j in range(n) for k in range(len(inst["jobs"][j])) if q in inst["jobs"][j][k]])))
+    
+    # Set objective
+    last_job_completion_time = model.NewIntVar(0, horizon, 'last_job_completion_time')
+    for j in range(n):
+        model.Add(last_job_completion_time >= starts[("s", j, len(inst["jobs"][j])-1)] + inst["jobs"][j][len(inst["jobs"][j])-1].get(list(inst["jobs"][j][len(inst["jobs"][j])-1].keys())[0]))
+    model.Maximize(last_job_completion_time)
+    
+    return model, starts, last_job_completion_time
+```

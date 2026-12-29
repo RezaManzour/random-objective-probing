@@ -1,0 +1,36 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = []
+    end_times = []
+    capacities = [model.NewIntVar(0, inst["cap"][q], f'capacity_{q}') for q in range(m)]
+    
+    for i in range(n):
+        start_var = model.NewIntVar(0, horizon, f'start_{i}')
+        duration_var = model.NewIntVar(0, inst["d"][i], f'duration_{i}')
+        end_time_var = model.NewIntVar(0, horizon + inst["d"][i], f'end_{i}')
+        
+        model.Add(start_var <= end_time_var)
+        model.Add(end_time_var == start_var + duration_var)
+        
+        starts[i] = start_var
+        durations.append(duration_var)
+        end_times.append(end_time_var)
+        
+        for q in range(m):
+            model.Add(capacities[q] >= model.NewSum([inst["dem"][i][q] * duration_var for _ in range(inst["d"][i])]))
+    
+    # Objective: minimize the project completion time
+    objective = model.NewIntVar(0, horizon + max(durations), 'objective')
+    model.Add(objective == max(end_times))
+    
+    return model, starts, objective
+```

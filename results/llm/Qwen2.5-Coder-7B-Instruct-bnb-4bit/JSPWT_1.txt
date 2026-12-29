@@ -1,0 +1,30 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n, m = inst["n"], inst["m"]
+    horizon = max(max(r + sum(d for _, d in ops) for r, ops in zip(inst["r"], inst["jobs"])) for _ in range(m))
+    
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+    
+    objectives = []
+    for j in range(n):
+        current_time = starts[(j, 0)]
+        for k in range(1, len(inst["jobs"][j])):
+            machine, duration = inst["jobs"][j][k]
+            current_time += model.NewIntVar(0, horizon - starts[(j, k-1)].Max(), f'proc_{j}_{k}')
+            model.Add(starts[(j, k)] == starts[(j, k-1)] + duration)
+        tardiness = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        model.Add(tardiness >= current_time - inst["d"][j])
+        model.Add(tardiness <= (current_time - inst["d"][j]).Max())
+        objectives.append(inst["w"][j] * tardiness)
+    
+    objective = model.NewIntVar(0, sum(inst["w"][j] * (max(current_time - inst["d"][j], 0)) for j in range(n)), 'total_tardiness')
+    model.Add(objective == sum(objectives))
+    
+    return model, starts, objective
+```

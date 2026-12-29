@@ -1,0 +1,46 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    # Create start variables
+    starts = {}
+    for j in range(inst["n"]):
+        for k in range(len(inst["jobs"][j])):
+            starts[("s", j, k)] = model.NewIntVar(0, inst["horizon"], f's_{j}_{k}')
+    
+    # Create assignment variables
+    assigns = {}
+    for j in range(inst["n"]):
+        for k in range(len(inst["jobs"][j])):
+            for q in range(inst["m"]):
+                if q in inst["jobs"][j][k]:
+                    assigns[(j, k, q)] = model.NewBoolVar(f'a_{j}_{k}_{q}')
+    
+    # Objective: minimize the completion time of the last job
+    objective = model.NewIntVar(0, inst["horizon"], 'objective')
+    
+    # Constraints
+    for j in range(inst["n"]):
+        for k in range(len(inst["jobs"][j])):
+            if k > 0:
+                model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + inst["jobs"][j][k-1][list(inst["jobs"][j][k-1].keys())[0]])
+            for q in range(inst["m"]):
+                if q in inst["jobs"][j][k]:
+                    model.Add(starts[("s", j, k)] == starts[("s", j, k-1)] + inst["jobs"][j][k-1][list(inst["jobs"][j][k-1].keys())[0]] + model.LinearExpr([assigns[(j, k, q)]]))
+                    model.Add(assigns[(j, k, q)] == 1)
+    
+    for j in range(inst["n"]):
+        model.Add(sum(model.LinearExpr([assigns[(j, k, q)] for q in range(inst["m"])]) for k in range(len(inst["jobs"][j]))) == 1)
+    
+    for q in range(inst["m"]):
+        for k in range(len(inst["jobs"])):
+            if k < len(inst["jobs"]) - 1:
+                model.Add(model.LinearExpr([assigns[(j, k, q)] for j in range(k+1, len(inst["jobs"]))]) <= sum(model.LinearExpr([assigns[(i, k+1, q)] for i in range(k+1, len(inst["jobs"]))]))
+    
+    for j in range(inst["n"]):
+        model.Add(objective >= starts[("s", j, len(inst["jobs"][j])-1)] + inst["jobs"][j][-1][list(inst["jobs"][j][-1].keys())[0]])
+    
+    return model, starts, objective
+```

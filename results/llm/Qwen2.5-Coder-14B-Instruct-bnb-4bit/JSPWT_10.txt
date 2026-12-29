@@ -1,0 +1,47 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    model = cp_model.CpModel()
+    
+    starts = {}
+    end_times = {}
+    tardiness = {}
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            end_var = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            starts[(j, k)] = start_var
+            end_times[(j, k)] = end_var
+            
+            model.Add(start_var >= inst["r"][j]).WithName(f'release_time_{j}_{k}')
+            model.Add(end_var == start_var + duration).WithName(f'end_time_{j}_{k}')
+            
+            if k > 0:
+                model.Add(start_var >= end_times[(j, k-1)]).WithName(f'order_{j}_{k}')
+            
+            for l in range(m):
+                if l != machine:
+                    continue
+                for j_prime in range(n):
+                    if j_prime == j:
+                        continue
+                    for k_prime, (machine_prime, duration_prime) in enumerate(inst["jobs"][j_prime]):
+                        if machine_prime != machine:
+                            continue
+                        model.Add(start_var >= end_times[(j_prime, k_prime)] - horizon * (1 - model.NewBoolVar(f'excl_{j}_{k}_{j_prime}_{k_prime}'))).WithName(f'exclusion_{j}_{k}_{j_prime}_{k_prime}')
+                        model.Add(starts[(j_prime, k_prime)] >= end_var - horizon * (1 - model.NewBoolVar(f'excl_{j_prime}_{k_prime}_{j}_{k}'))).WithName(f'exclusion_{j_prime}_{k_prime}_{j}_{k}')
+    
+    for j in range(n):
+        tardiness[j] = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        model.Add(tardiness[j] >= end_times[(j, len(inst["jobs"][j]) - 1)] - inst["d"][j]).WithName(f'tardiness_def_{j}')
+    
+    objective = sum(inst["w"][j] * tardiness[j] for j in range(n))
+    
+    return model, starts, objective
+```

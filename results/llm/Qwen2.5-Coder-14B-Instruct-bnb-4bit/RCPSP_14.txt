@@ -1,0 +1,31 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    for i in range(n):
+        starts[i] = model.NewIntVar(0, horizon, f'start_{i}')
+    
+    for i in range(n):
+        for j in inst["succ"][i]:
+            model.Add(starts[j] >= starts[i] + inst["d"][i])
+    
+    for q in range(m):
+        for t in range(horizon):
+            total_demand = sum([inst["dem"][i][q] * model.NewBoolVar(f'active_{i}_{t}') for i in range(n)])
+            model.Add(total_demand <= inst["cap"][q])
+    
+    project_completion_time = model.NewIntVar(0, horizon, 'project_completion_time')
+    for i in range(n):
+        model.Add(project_completion_time >= starts[i] + inst["d"][i])
+    
+    objective = project_completion_time
+    
+    return model, starts, objective
+```

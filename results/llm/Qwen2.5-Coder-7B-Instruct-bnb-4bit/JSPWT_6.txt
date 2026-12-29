@@ -1,0 +1,44 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    end_times = {}
+    
+    for j in range(n):
+        starts[j, 0] = model.NewIntVar(0, horizon, f'start_{j}_0')
+        durations[j, 0] = model.NewIntVar(0, horizon, f'duration_{j}_0')
+        end_times[j, 0] = model.NewIntVar(0, horizon, f'end_{j}_0')
+        
+        for k in range(1, len(inst["jobs"][j])):
+            starts[j, k] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            durations[j, k] = model.NewIntVar(0, horizon, f'duration_{j}_{k}')
+            end_times[j, k] = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            
+            model.Add(starts[j, k] == starts[j, k-1] + durations[j, k-1])
+            model.Add(end_times[j, k] == starts[j, k] + durations[j, k])
+            model.Add(starts[j, k] >= inst["r"][j])
+    
+    for k in range(m):
+        model.AddLinearConstraint(sum(starts[j, i] + durations[j, i] for j in range(n) for i in range(len(inst["jobs"][j])) if inst["jobs"][j][i][0] == k) <= horizon)
+    
+    tardiness = []
+    for j in range(n):
+        tardy = model.NewIntVar(0, horizon, f'tardy_{j}')
+        model.Add(tardy >= end_times[j, len(inst["jobs"][j])-1] - inst["d"][j])
+        model.Add(tardy == 0).OnlyEnforceIf(model.NewBoolVar(f'on_time_{j}'))
+        model.Add(end_times[j, len(inst["jobs"][j])-1] <= inst["d"][j]).OnlyEnforceIf(model.NewBoolVar(f'off_time_{j}'))
+        tardiness.append(inst["w"][j] * tardy)
+    
+    objective = model.NewIntVar(0, horizon * n, 'total_tardiness')
+    model.Add(objective == sum(tardiness))
+    
+    return model, starts, objective
+```

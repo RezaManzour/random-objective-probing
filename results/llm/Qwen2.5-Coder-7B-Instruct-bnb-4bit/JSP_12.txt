@@ -1,0 +1,37 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n, m = inst["n"], inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    ends = {}
+    
+    for j in range(n):
+        starts[(j, 0)] = model.NewIntVar(0, horizon, f'start_{j}_0')
+        ends[(j, 0)] = model.NewIntVar(0, horizon, f'end_{j}_0')
+        
+        durations[(j, 0)] = model.NewIntVar(0, horizon, f'duration_{j}_0')
+        durations[(j, 0)].SetToConstant(inst["jobs"][j][0][1])
+        
+        model.Add(ends[(j, 0)] == starts[(j, 0)] + durations[(j, 0)])
+        
+        for k in range(1, len(inst["jobs"][j])):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            ends[(j, k)] = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            
+            durations[(j, k)] = model.NewIntVar(0, horizon, f'duration_{j}_{k}')
+            durations[(j, k)].SetToConstant(inst["jobs"][j][k][1])
+            
+            model.Add(starts[(j, k)] >= ends[(j, k-1)])
+            model.Add(ends[(j, k)] == starts[(j, k)] + durations[(j, k)])
+    
+    last_operation_ends = [ends[(j, len(inst["jobs"][j]) - 1)] for j in range(n)]
+    objective = model.NewIntVar(0, horizon, 'objective')
+    model.AddMaxEquality(objective, last_operation_ends)
+    
+    return model, starts, objective
+```

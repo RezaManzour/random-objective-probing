@@ -1,0 +1,40 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    model = cp_model.CpModel()
+    
+    # Create start variables for each operation
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+    
+    # Add constraints for each job
+    for j in range(n):
+        for k in range(1, len(inst["jobs"][j])):
+            machine_k, duration_k = inst["jobs"][j][k]
+            machine_k_minus_1, duration_k_minus_1 = inst["jobs"][j][k-1]
+            model.Add(starts[(j, k)] >= starts[(j, k-1)] + duration_k_minus_1)
+    
+    # Add constraints for each machine
+    for machine in range(m):
+        for t in range(horizon):
+            # Count the number of operations running on the machine at time t
+            count = []
+            for j in range(n):
+                for k in range(len(inst["jobs"][j])):
+                    machine_k, duration_k = inst["jobs"][j][k]
+                    if machine_k == machine:
+                        count.append(cp_model.BoolAnd([starts[(j, k)] <= t, starts[(j, k)] + duration_k > t]))
+            model.Add(cp_model.LinearExpr(count) <= 1)
+    
+    # Objective: minimize the completion time of the last job
+    objective = starts[(n-1, len(inst["jobs"][n-1])-1)] + inst["jobs"][n-1][-1][1]
+    
+    return model, starts, objective
+```

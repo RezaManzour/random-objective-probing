@@ -1,0 +1,32 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n, m = inst["n"], inst["m"]
+    horizon = max(max(op[1] for op in job) for job in inst["jobs"]) * m
+    starts = {}
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            
+    objectives = []
+    for j in range(n):
+        total_duration = 0
+        for k in range(len(inst["jobs"][j])):
+            machine, duration = inst["jobs"][j][k]
+            if k > 0:
+                total_duration += model.NewIntVar(0, horizon, f'delay_{j}_{k}')
+                model.Add(starts[(j, k)] >= starts[(j, k-1)] + total_duration)
+            total_duration += duration
+            model.Add(starts[(j, k)] >= inst["r"][j])
+            model.Add(starts[(j, k)] + total_duration <= inst["d"][j] + horizon)
+            tardiness = model.NewIntVar(0, horizon, f'tardiness_{j}_{k}')
+            model.Add(tardiness == total_duration - inst["d"][j]).OnlyEnforceIf(total_duration > inst["d"][j])
+            objectives.append(inst["w"][j] * tardiness)
+    
+    objective = model.Sum(objectives)
+    
+    return model, starts, objective
+```

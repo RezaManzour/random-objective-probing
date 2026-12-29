@@ -1,0 +1,37 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n, m = inst["n"], inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    ends = {}
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            machine, duration = inst["jobs"][j][k]
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            durations[(j, k)] = duration
+            ends[(j, k)] = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            model.Add(ends[(j, k)] == starts[(j, k)] + durations[(j, k)])
+    
+    for k in range(len(inst["jobs"][0])):  # For each operation position
+        machine_used = set()
+        for j in range(n):  # For each job
+            if k < len(inst["jobs"][j]):
+                machine, _ = inst["jobs"][j][k]
+                machine_used.add(machine)
+        
+        for machine in machine_used:
+            end_times = [ends[(j, k)] for j in range(n) if k < len(inst["jobs"][j]) and inst["jobs"][j][k][0] == machine]
+            model.AddLinearConstraint(sum(end_times) <= horizon)
+    
+    objective = model.NewIntVar(0, horizon, 'objective')
+    model.Add(objective == max([ends[(j, len(inst["jobs"][j])-1)] for j in range(n)]))
+    
+    return model, starts, objective
+```

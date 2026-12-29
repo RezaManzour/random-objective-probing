@@ -1,0 +1,33 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    p = inst["p"]
+    setup = inst["setup"]
+    horizon = max(max(p[j][q] for j in range(n)) + max(setup[q][a][b] for a in range(n) for b in range(a+1, n)) for q in range(m))
+    
+    starts = {}
+    for j in range(n):
+        for q in range(m):
+            starts[(j, q)] = model.NewIntVar(0, horizon, f'start_{j}_{q}')
+    
+    # Constraints for each job on each machine
+    for j in range(n):
+        for q in range(m):
+            if q > 0:
+                model.Add(starts[(j, q)] >= starts[(j, q-1)] + p[j][q-1])
+            for a in range(n):
+                if a != j:
+                    model.Add(starts[(j, q)] >= starts[(a, q)] + setup[q][a][j] + p[a][q])
+    
+    # Objective: minimize the completion time of the last job on any machine
+    completion_times = [starts[(n-1, q)] + p[n-1][q] for q in range(m)]
+    objective = model.NewIntVar(0, horizon, 'completion_time')
+    model.AddMaxEquality(objective, completion_times)
+    
+    return model, starts, objective
+```

@@ -1,0 +1,27 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    horizon = inst["horizon"]
+    succ = inst["succ"]
+    d = inst["d"]
+    cap = inst["cap"]
+    dem = inst["dem"]
+    
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    ends = {i: starts[i] + d[i] for i in range(n)}
+    
+    for i in range(n):
+        for j in succ[i]:
+            model.Add(ends[i] <= starts[j])
+    
+    for q in range(len(cap)):
+        resource_usage = [dem[i][q] for i in range(n)]
+        model.AddCumulative([starts[i] for i in range(n)], resource_usage, cap[q])
+    
+    objective = sum(d[i] * (ends[i] - starts[i]) for i in range(n))
+    
+    return model, starts, objective
+```

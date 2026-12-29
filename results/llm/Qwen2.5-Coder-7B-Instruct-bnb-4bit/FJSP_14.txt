@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = max(max(sum(op.values()) for op in job.values()) for job in inst["jobs"])
+    
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+    
+    objective = model.NewIntVar(0, horizon * n, 'objective')
+    
+    for j in range(n):
+        prev_start = starts[("s", j, 0)]
+        for k in range(1, len(inst["jobs"][j])):
+            current_start = starts[("s", j, k)]
+            machine = list(inst["jobs"][j][k].keys())[0]
+            duration = inst["jobs"][j][k][machine]
+            
+            model.Add(starts[("s", j, k)] >= prev_start + duration)
+            
+            for q in range(m):
+                if q == machine:
+                    model.Add(starts[("s", j, k)] == prev_start + duration).OnlyEnforceIf(model.NewBoolVar(f'a_{j}_{k}_{q}'))
+                else:
+                    model.Add(starts[("s", j, k)] != prev_start + duration).OnlyEnforceIf(model.NewBoolVar(f'a_{j}_{k}_{q}'))
+                    
+            model.AddObjective(starts[("s", j, k)], sense=cp_model.MAXIMIZE)
+    
+    model.Add(objective == model.NewIntVar(0, horizon * n, 'objective')).OnlyEnforceIf(model.NewBoolVar('obj_constraint'))
+    
+    return model, starts, objective
+```

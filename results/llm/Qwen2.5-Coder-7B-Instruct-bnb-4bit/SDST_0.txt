@@ -1,0 +1,39 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n, m = inst["n"], inst["m"]
+    p = inst["p"]
+    setup = inst["setup"]
+    horizon = inst["horizon"]
+
+    starts = {}
+    durations = {}
+    ends = {}
+
+    for j in range(n):
+        for q in range(m):
+            starts[(j, q)] = model.NewIntVar(0, horizon, f'start_{j}_{q}')
+            durations[(j, q)] = model.NewIntVar(0, horizon, f'duration_{j}_{q}')
+            ends[(j, q)] = model.NewIntVar(0, horizon, f'end_{j}_{q}')
+
+    for j in range(n):
+        model.Add(ends[(j, 0)] == starts[(j, 0)] + durations[(j, 0)])
+
+    for q in range(1, m):
+        model.Add(starts[(j, q)] >= ends[(j, q - 1)])
+        model.Add(durations[(j, q)] <= horizon)
+        model.Add(ends[(j, q)] == starts[(j, q)] + durations[(j, q)])
+
+    for a in range(n):
+        for b in range(a + 1, n):
+            for q in range(m):
+                if a < b:
+                    model.Add(ends[(a, q)] + setup[q][a][b] <= starts[(b, q)])
+
+    objective = model.NewIntVar(0, horizon, 'objective')
+    model.Add(objective == max([ends[(j, m - 1)] for j in range(n)]))
+
+    return model, starts, objective
+```

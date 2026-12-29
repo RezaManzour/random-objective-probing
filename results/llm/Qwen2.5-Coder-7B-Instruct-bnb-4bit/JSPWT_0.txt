@@ -1,0 +1,35 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n, m = inst["n"], inst["m"]
+    horizon = max(sum(duration for _, duration in ops) for ops in inst["jobs"])
+    
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+    
+    durations = [sum(duration for _, duration in ops) for ops in inst["jobs"]]
+    end_times = [model.NewIntVar(0, horizon + sum(durations), f'end_time_{j}') for j in range(n)]
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            machine, duration = inst["jobs"][j][k]
+            if k == 0:
+                model.Add(starts[(j, k)] >= inst["r"][j])
+            else:
+                model.Add(starts[(j, k)] >= ends[(j, k-1)] + durations[j][:k])
+            model.Add(end_times[j] >= starts[(j, k)] + duration)
+    
+    tardiness = [model.NewIntVar(0, horizon, f'tardiness_{j}') for j in range(n)]
+    for j in range(n):
+        model.Add(tardiness[j] >= end_times[j] - inst["d"][j])
+    
+    objective = model.NewIntVar(0, horizon * sum(inst["w"]), 'total_tardiness')
+    for j in range(n):
+        model.Add(objective >= inst["w"][j] * tardiness[j])
+    
+    return model, starts, objective
+```

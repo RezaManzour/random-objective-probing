@@ -1,0 +1,41 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    # Create start variables for each job on each machine
+    starts = {}
+    durations = []
+    for j in range(n):
+        for q in range(m):
+            starts[(j, q)] = model.NewIntVar(0, horizon, f'start_{j}_{q}')
+            if q > 0:
+                setup_time = inst["setup"][q][j][j]
+                model.Add(starts[(j, q)] >= starts[(j, q - 1)] + durations[j][q - 1] + setup_time)
+    
+    # Create duration variables for each job on each machine
+    durations = [[model.NewIntVar(0, horizon, f'duration_{j}_{q}') for q in range(m)] for j in range(n)]
+    for j in range(n):
+        for q in range(m):
+            model.Add(durations[j][q] == inst["p"][j][q])
+    
+    # Create completion times for each job on each machine
+    completes = [[model.NewIntVar(0, horizon, f'complete_{j}_{q}') for q in range(m)] for j in range(n)]
+    for j in range(n):
+        for q in range(m):
+            if q == 0:
+                model.Add(completes[j][q] == starts[j][q] + durations[j][q])
+            else:
+                model.Add(completes[j][q] == starts[j][q] + durations[j][q])
+    
+    # Objective: Minimize the completion time of the last job on any machine
+    objective = model.NewIntVar(0, horizon, 'objective')
+    model.AddMaxEquality(objective, [completes[j][-1] for j in range(n)])
+    
+    return model, starts, objective
+```

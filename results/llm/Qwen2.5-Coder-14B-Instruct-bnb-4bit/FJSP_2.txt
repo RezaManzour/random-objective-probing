@@ -1,0 +1,42 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    model = cp_model.CpModel()
+    
+    starts = {}
+    objective = None
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            # Start time variables for each operation
+            s_jk = model.NewIntVar(0, horizon, f's_{j}_{k}')
+            starts[f"s_{j}_{k}"] = s_jk
+            
+            # Boolean variables for machine assignment
+            for q in range(m):
+                a_jkq = model.NewBoolVar(f'a_{j}_{k}_{q}')
+                starts[f"a_{j}_{k}_{q}"] = a_jkq
+                
+                # Duration of operation on machine q if assigned
+                duration_q = inst["jobs"][j][k].get(q, 0)
+                model.Add(duration_q * a_jkq == duration_q)
+                
+                # Ensure only one machine is chosen
+                model.AddImplication(a_jkq, s_jk + duration_q <= horizon)
+            
+            # Precedence constraints
+            if k > 0:
+                s_jk_minus_1 = starts[f"s_{j}_{k-1}"]
+                model.Add(s_jk >= s_jk_minus_1 + inst["jobs"][j][k-1].get(max(inst["jobs"][j][k-1]), 0))
+            
+            # Objective: minimize the completion time of the last job
+            if j == n - 1 and k == len(inst["jobs"][j]) - 1:
+                objective = s_jk
+    
+    return model, starts, objective
+```

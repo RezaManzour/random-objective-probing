@@ -1,0 +1,42 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = []
+    end_times = []
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            durations.append(duration)
+            end_time_var = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            end_times.append(end_time_var)
+            
+            if k > 0:
+                model.Add(starts[(j, k)] >= starts[(j, k-1)] + durations[k-1])
+                
+            model.Add(end_time_var == starts[(j, k)] + durations[k])
+        
+        # Add machine constraints
+        for t in range(horizon):
+            machine_loads = [model.NewIntVar(0, n, f'machine_{t}') for _ in range(m)]
+            for j in range(n):
+                for k, (machine, _) in enumerate(inst["jobs"][j]):
+                    model.AddImplication(starts[(j, k)] <= t, model.Add(machine_loads[machine] == 1))
+                    model.AddImplication(starts[(j, k)] > t, model.Add(machine_loads[machine] == 0))
+                    
+            model.Add(sum(machine_loads) <= 1)
+    
+    # Minimise the completion time of the last job
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    model.AddMaxEquality(makespan, end_times)
+    
+    return model, starts, makespan
+```

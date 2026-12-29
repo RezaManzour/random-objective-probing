@@ -1,0 +1,48 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    horizon = inst["horizon"]
+    n_jobs = inst["n"]
+    m_machines = inst["m"]
+    
+    # Create start variables for each operation
+    starts = {}
+    for j in range(n_jobs):
+        for k in range(len(inst["jobs"][j])):
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f's{j}_{k}')
+    
+    # Create boolean variables for each machine choice
+    choices = {}
+    for j in range(n_jobs):
+        for k in range(len(inst["jobs"][j])):
+            for q in range(m_machines):
+                choices[(j, k, q)] = model.NewBoolVar(f'c{j}_{k}_{q}')
+    
+    # Ensure each operation is assigned to exactly one machine
+    for j in range(n_jobs):
+        for k in range(len(inst["jobs"][j])):
+            model.Add(sum(choices[(j, k, q)] for q in range(m_machines)) == 1)
+    
+    # Ensure operations are processed in order on each machine
+    for j in range(n_jobs):
+        for k in range(1, len(inst["jobs"][j])):
+            for q in range(m_machines):
+                model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + inst["jobs"][j][k]["duration"] * choices[(j, k, q)])
+    
+    # Ensure machines process one operation at a time
+    for q in range(machines):
+        for t in range(horizon):
+            model.Add(sum(choices[(j, k, q)] * max(0, starts[("s", j, k)] + inst["jobs"][j][k]["duration"] - t) 
+                          for j in range(n_jobs) for k in range(len(inst["jobs"][j]))) <= 1
+    
+    # Create objective: minimize the completion time of the last job
+    completion_times = [starts[("s", j, len(inst["jobs"][j])-1)] + inst["jobs"][j][-1]["duration"] * sum(choices[(j, len(inst["jobs"][j])-1), q]) 
+                        for j in range(n_jobs)]
+    objective = model.NewIntVar(0, horizon*n_jobs, 'objective')
+    model.AddMaxEquality(objective, completion_times)
+    
+    return model, starts, objective
+```

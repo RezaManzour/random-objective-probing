@@ -1,0 +1,58 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n, m = inst["n"], inst["m"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    
+    horizon = max(max(op[1] for op in job) for job in jobs)
+    
+    starts = {}
+    durations = []
+    end_times = []
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(jobs[j]):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+            
+            duration_var = model.NewConstant(duration)
+            durations.append(duration_var)
+            
+            end_time_var = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            end_times.append(end_time_var)
+            
+            # Operation starts after release date
+            model.Add(start_var >= r[j])
+            
+            # Operation ends after start and duration
+            model.Add(end_time_var == start_var + duration_var)
+    
+    # Ensure operations respect machine constraints
+    for m in range(m):
+        machine_jobs = [op for j in range(n) for k, (machine_op, _) in enumerate(jobs[j]) if machine_op == m]
+        machine_starts = [starts[(j, k)] for j, k in machine_jobs]
+        machine_durations = [durations[machine_jobs.index((j, k))] for j, k in machine_jobs]
+        
+        model.AddNoOverlap(machine_starts, machine_durations)
+    
+    # Calculate tardiness and weighted tardiness
+    tardinesses = []
+    for j in range(n):
+        tardiness_var = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        tardinesses.append(tardiness_var)
+        
+        model.Add(end_times[j*n] - d[j] <= 0).OnlyEnforceIf(end_times[j*n] - d[j] > 0)
+        model.Add(end_times[j*n] - d[j]).RelaxEquality().OnlyEnforceIf(end_times[j*n] - d[j] > 0)
+        
+        model.Add(tardiness_var == end_times[j*n] - d[j]).OnlyEnforceIf(end_times[j*n] - d[j] > 0)
+    
+    objective = model.Sum([w[j] * tardinesses[j] for j in range(n)])
+    
+    return model, starts, objective
+```

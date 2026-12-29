@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    objective = model.NewIntVar(0, horizon, 'makespan')
+    
+    # Start variables for each operation
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in inst["jobs"][j][k]:
+                starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+                starts[("a", j, k, q)] = model.NewBoolVar(f'a_{j}_{k}_{q}')
+                
+            # Ensure exactly one machine is chosen for each operation
+            model.Add(sum(starts[("a", j, k, q)] for q in inst["jobs"][j][k]) == 1)
+            
+            # Link the start time with the chosen machine
+            for q in inst["jobs"][j][k]:
+                duration = inst["jobs"][j][k][q]
+                model.Add(starts[("s", j, k)] <= starts[("a", j, k, q)] * horizon + (1 - starts[("a", j, k, q)]) * horizon)
+                model.Add(starts[("s", j, k)] + duration >= starts[("a", j, k, q)] * starts[("s", j, k)] + (1 - starts[("a", j, k, q)]) * (horizon + 1))
+            
+            # Precedence constraints within the same job
+            if k > 0:
+                model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + inst["jobs"][j][k-1][list(inst["jobs"][j][k-1].keys())[0]])
+        
+        # Completion time of the last operation of job j
+        model.Add(objective >= starts[("s", j, len(inst["jobs"][j])-1)] + inst["jobs"][j][len(inst["jobs"][j])-1][list(inst["jobs"][j][len(inst["jobs"][j])-1].keys())[0]])
+    
+    return model, starts, objective
+```

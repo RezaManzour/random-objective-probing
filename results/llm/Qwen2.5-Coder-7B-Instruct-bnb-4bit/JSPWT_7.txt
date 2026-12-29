@@ -1,0 +1,33 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n, m = inst["n"], inst["m"]
+    horizon = max(max(op[1] for op in inst["jobs"][j]) for j in range(n)) + sum(max(op[1] for op in inst["jobs"][j]) for j in range(n))
+    
+    starts = {}
+    durations = []
+    for j in range(n):
+        durations_j = []
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+            durations_j.append(duration)
+        
+        model.Add(starts[(j, 0)] >= inst["r"][j])
+        for k in range(1, len(durations_j)):
+            model.Add(starts[(j, k)] == starts[(j, k-1)] + durations_j[k-1])
+    
+    tardiness = []
+    for j in range(n):
+        total_duration = sum(durations[j])
+        model.Add(starts[(j, len(durations[j])-1)] + total_duration <= inst["d"][j])
+        tardiness_var = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        model.Add(tardiness_var == cp_model.PenaltyExpression(model, starts[(j, len(durations[j])-1)] + total_duration - inst["d"][j], 0, inst["w"][j]))
+        tardiness.append(tardiness_var)
+    
+    objective = model.Sum(tardiness)
+    
+    return model, starts, objective
+```

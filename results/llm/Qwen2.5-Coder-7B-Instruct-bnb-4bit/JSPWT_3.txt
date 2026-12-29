@@ -1,0 +1,36 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    end_times = {}
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            durations[(j, k)] = duration
+            end_times[(j, k)] = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            
+            model.Add(end_times[(j, k)] == starts[(j, k)] + durations[(j, k)])
+            
+            if k > 0:
+                model.Add(starts[(j, k)] >= end_times[(j, k-1)])
+            
+            model.Add(starts[(j, k)] >= inst["r"][j])
+    
+    tardiness = [model.NewIntVar(0, horizon, f'tardiness_{j}') for j in range(n)]
+    total_tardiness = model.NewIntVar(0, horizon * n, 'total_tardiness')
+    
+    for j in range(n):
+        model.Add(tardiness[j] == model.Max([0, end_times[(j, len(inst["jobs"][j]) - 1)] - inst["d"][j]]))
+        model.Add(total_tardiness == total_tardiness + inst["w"][j] * tardiness[j])
+    
+    return model, starts, total_tardiness
+```

@@ -1,0 +1,34 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    # Create start variables
+    starts = {i: model.NewIntVar(0, inst["horizon"], f"start_{i}") for i in range(inst["n"])}
+    
+    # Create end variables
+    ends = {i: model.NewIntVar(0, inst["horizon"], f"end_{i}") for i in range(inst["n"])}
+    
+    # Add duration constraints
+    for i in range(inst["n"]):
+        model.Add(ends[i] == starts[i] + inst["d"][i])
+    
+    # Add successor constraints
+    for i in range(inst["n"]):
+        for succ in inst["succ"][i]:
+            model.Add(starts[succ] >= ends[i])
+    
+    # Add resource constraints
+    resources = [model.NewIntVar(0, float('inf'), f"resource_{q}") for q in range(inst["m"])]
+    for q in range(inst["m"]):
+        for i in range(inst["n"]):
+            model.Add(resources[q] - inst["dem"][i][q] * (starts[i] <= ends[i]) >= resources[q] - inst["cap"][q])
+        model.AddDecisionStrategy(resources[q], cp_model.DecisionStrategy.Types.CHOOSE_FIRST, cp_model.DecisionStrategy.Types.ASSIGN_MIN_VALUE)
+    
+    # Minimise project completion time
+    objective = model.NewIntVar(0, inst["horizon"], "completion_time")
+    model.AddMaxEquality(objective, ends.values())
+    
+    return model, starts, objective
+```

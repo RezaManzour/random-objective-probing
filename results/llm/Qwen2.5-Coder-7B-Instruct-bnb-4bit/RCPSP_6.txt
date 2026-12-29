@@ -1,0 +1,37 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    # Create start variables
+    starts = {i: model.NewIntVar(0, inst["horizon"], f'start_{i}') for i in range(inst["n"])}
+    
+    # Create end variables
+    ends = {i: model.NewIntVar(0, inst["horizon"], f'end_{i}') for i in range(inst["n"])}
+    
+    # Objective: minimize the maximum end time
+    objective = model.NewIntVar(0, inst["horizon"], 'completion_time')
+    model.AddMaxEquality(objective, [ends[i] for i in range(inst["n"])])
+    
+    # Set end times based on start times and durations
+    for i in range(inst["n"]):
+        model.Add(ends[i] == starts[i] + inst["d"][i])
+    
+    # Add precedence constraints
+    for i in range(inst["n"]):
+        for j in inst["succ"][i]:
+            model.Add(starts[j] >= ends[i])
+    
+    # Add resource constraints
+    resources = [[] for _ in range(inst["m"])]
+    for i in range(inst["n"]):
+        for q in range(inst["m"]):
+            resources[q].append(model.NewBoolVar(f'resource_{q}_{i}'))
+            model.Add(starts[i] <= ends[i]).OnlyEnforceIf(resources[q][i])
+            model.Add(starts[i] + inst["d"][i] > ends[i]).OnlyEnforceIf(resources[q][i].Not())
+            model.Add(starts[i] + inst["d"][i] * resources[q][i] <= ends[i])
+            model.Add(starts[i] + inst["d"][i] * resources[q][i] - ends[i] >= inst["dem"][i][q])
+    
+    return model, starts, objective
+```

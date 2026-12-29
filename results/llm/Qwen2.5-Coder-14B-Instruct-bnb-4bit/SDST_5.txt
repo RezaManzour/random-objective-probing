@@ -1,0 +1,34 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    
+    # Create start times for each job on each machine
+    for j in range(n):
+        for q in range(m):
+            starts[(j, q)] = model.NewIntVar(0, horizon, f'start_{j}_{q}')
+    
+    # Precedence constraints
+    for j in range(n):
+        for q in range(1, m):
+            model.Add(starts[(j, q)] >= starts[(j, q-1)] + inst["p"][j][q-1])
+    
+    # Setup time constraints
+    for q in range(m):
+        for j in range(n):
+            for k in range(j + 1, n):
+                model.Add(starts[(k, q)] >= starts[(j, q)] + inst["p"][j][q] + inst["setup"][q][j][k])
+                model.Add(starts[(j, q)] >= starts[(k, q)] + inst["p"][k][q] + inst["setup"][q][k][j])
+    
+    # Objective: minimize the completion time of the last job
+    objective = sum(starts[(j, m-1)] + inst["p"][j][m-1] for j in range(n))
+    
+    return model, starts, objective
+```

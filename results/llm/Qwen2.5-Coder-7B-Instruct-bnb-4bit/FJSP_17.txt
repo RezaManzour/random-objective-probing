@@ -1,0 +1,33 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    horizon = inst["horizon"]
+    n = inst["n"]
+    m = inst["m"]
+    
+    starts = {}
+    durations = {}
+    assignments = {}
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            start_var = model.NewIntVar(0, horizon, f's_{j}_{k}')
+            starts[(f"s", j, k)] = start_var
+            
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    assignment_var = model.NewBoolVar(f'a_{j}_{k}_{q}')
+                    starts[(f"a", j, k, q)] = assignment_var
+                    
+                    model.Add(start_var + inst["jobs"][j][k][q] <= start_var + model.Sum([assignment_var * (i - start_var) for i in range(horizon + 1)]))
+                    
+                    durations[j, k] = inst["jobs"][j][k][q]
+    
+    completion_times = [start_var + durations[j, k] for j in range(n) for k in range(len(inst["jobs"][j]))]
+    model.Maximize(completion_times[-1])
+    
+    return model, starts, completion_times[-1]
+```

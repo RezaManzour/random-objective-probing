@@ -1,0 +1,34 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    n = inst["n"]
+    horizon = inst["horizon"]
+    model = cp_model.CpModel()
+    
+    # Create start variables for each activity
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    
+    # Ensure precedence constraints
+    for i in range(n):
+        for j in inst["succ"][i]:
+            model.Add(starts[j] >= starts[i] + inst["d"][i])
+    
+    # Ensure resource constraints
+    for q in range(inst["m"]):
+        for t in range(horizon + 1):
+            usage_at_t = sum(
+                inst["dem"][i][q] * model.NewBoolVar(f'activity_{i}_uses_resource_{q}_at_time_{t}')
+                for i in range(n)
+                for var in [model.Add(starts[i] <= t).OnlyEnforceIf(model.NewBoolVar(f'start_{i}_before_or_at_{t}')),
+                           model.Add(starts[i] + inst["d"][i] > t).OnlyEnforceIf(model.NewBoolVar(f'end_{i}_after_{t}'))]
+            )
+            model.Add(usage_at_t <= inst["cap"][q])
+    
+    # Objective: minimize the project completion time
+    objective = sum(inst["d"][i] * model.NewBoolVar(f'activity_{i}_completes') for i in range(n))
+    for i in range(n):
+        model.Add(objective >= starts[i] + inst["d"][i]).OnlyEnforceIf(model.NewBoolVar(f'activity_{i}_completes'))
+    
+    return model, starts, objective
+```

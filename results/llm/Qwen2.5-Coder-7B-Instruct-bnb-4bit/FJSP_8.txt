@@ -1,0 +1,44 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = max(max(sum(inst["jobs"][j][k].values()) for k in range(len(inst["jobs"][j]))) for j in range(n))
+    
+    starts = {}
+    durations = {}
+    end_times = {}
+    assignments = {}
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q, duration in inst["jobs"][j][k].items():
+                start_var = model.NewIntVar(0, horizon, f"s_{j}_{k}")
+                assignment_var = model.NewBoolVar(f"a_{j}_{k}_{q}")
+                
+                starts[(f"s", j, k)] = start_var
+                durations[(f"d", j, k, q)] = duration
+                end_times[(f"e", j, k, q)] = start_var + duration
+                
+                if k > 0:
+                    model.Add(start_var >= ends[(f"e", j, k-1, inst["jobs"][j][k-1]])[q])
+                    
+                for r in range(m):
+                    if r != q:
+                        model.Add(start_var >= ends[(f"e", j, k, r)][r])
+                    
+                model.Add(end_times[(f"e", j, k, q)] <= ends[(f"e", j, len(inst["jobs"][j])-1, r)][r] for r in range(m))
+                
+                assignments[(f"a", j, k, q)] = assignment_var
+                model.Add(assignment_var == 1)
+                model.Add(assignment_var * start_var == start_var)
+                model.Add(assignment_var * durations[(f"d", j, k, q)] == durations[(f"d", j, k, q)])
+                
+    objective = model.NewIntVar(0, horizon, "objective")
+    model.AddMaxEquality(objective, [ends[(f"e", j, len(inst["jobs"][j])-1, q)][q] for q in range(m)])
+    
+    return model, starts, objective
+```

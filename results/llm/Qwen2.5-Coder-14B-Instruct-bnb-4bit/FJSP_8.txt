@@ -1,0 +1,40 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    objective = []
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            # Start times for each operation
+            for q in range(m):
+                var_name = f"a_{j}_{k}_{q}"
+                starts[f"a", j, k, q] = model.NewBoolVar(var_name)
+            
+            var_name = f"s_{j}_{k}"
+            starts[f"s", j, k] = model.NewIntVar(0, horizon, var_name)
+            
+            # Each operation is assigned to exactly one machine
+            model.Add(sum(starts[f"a", j, k, q] for q in range(m)) == 1)
+            
+            # Precedence constraints between operations within a job
+            if k > 0:
+                for q in range(m):
+                    model.Add(starts[f"s", j, k] >= starts[f"s", j, k-1] + inst["jobs"][j][k-1][q] * starts[f"a", j, k-1, q])
+    
+    # Objective: minimize the completion time of the last job
+    for k in range(len(inst["jobs"][n-1])):
+        for q in range(m):
+            model.Add(starts[f"s", n-1, k] + inst["jobs"][n-1][k][q] * starts[f"a", n-1, k, q] <= starts[f"s", n-1, k] + horizon - objective[0] if objective else horizon)
+            if not objective:
+                objective.append(model.NewIntVar(0, horizon, "objective"))
+    
+    return model, starts, objective
+```

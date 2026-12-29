@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    ends = {}
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            start = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            end = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            starts[(j, k)] = start
+            ends[(j, k)] = end
+            
+            if k == 0:
+                model.Add(start == 0)
+            else:
+                model.Add(start == ends[(j, k-1)])
+            
+            model.Add(end == start + duration)
+            
+            for j2 in range(n):
+                if j != j2:
+                    for k2, (machine2, duration2) in enumerate(inst["jobs"][j2]):
+                        if machine == machine2:
+                            model.AddConflict(start < ends[(j2, k2)])
+                            model.AddConflict(ends[(j, k)] < starts[(j2, k2)])
+    
+    objective = ends[(n-1, len(inst["jobs"][n-1])-1)]
+    
+    return model, starts, objective
+```

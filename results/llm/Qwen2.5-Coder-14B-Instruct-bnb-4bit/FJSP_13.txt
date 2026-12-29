@@ -1,0 +1,49 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    objective = []
+    
+    # Create start variables for each operation
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for machine, duration in inst["jobs"][j][k].items():
+                start_var = model.NewIntVar(0, horizon, f's_{j}_{k}')
+                starts[f"s_{j}_{k}"] = start_var
+    
+    # Create Boolean variables for each machine assignment
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for machine, duration in inst["jobs"][j][k].items():
+                a_var = model.NewBoolVar(f'a_{j}_{k}_{machine}')
+                starts[f"a_{j}_{k}_{machine}"] = a_var
+    
+    # Each operation is assigned to exactly one machine
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            model.AddExactlyOne(starts[f"a_{j}_{k}_{machine}"] for machine in inst["jobs"][j][k])
+    
+    # Precedence constraints between operations of the same job
+    for j in range(n):
+        for k in range(1, len(inst["jobs"][j])):
+            for machine, duration in inst["jobs"][j][k].items():
+                model.Add(starts[f"s_{j}_{k}"] >= starts[f"s_{j}_{k-1}"] + sum(duration * starts[f"a_{j}_{k-1}_{machine}"] for machine in inst["jobs"][j][k-1]))
+    
+    # Machine capacity constraints
+    for machine in range(m):
+        for t in range(horizon):
+            model.Add(sum(starts[f"a_{j}_{k}_{machine}"] * starts[f"s_{j}_{k}"] for j in range(n) for k in range(len(inst["jobs"][j])) if machine in inst["jobs"][j][k]) <= t)
+    
+    # Objective: minimize the completion time of the last job
+    last_job_completion_time = max(starts[f"s_{n-1}_{len(inst['jobs'][n-1])-1}"] for machine in inst["jobs"][n-1][len(inst['jobs'][n-1])-1])
+    objective.append(last_job_completion_time)
+    
+    return model, starts, sum(objective)
+```

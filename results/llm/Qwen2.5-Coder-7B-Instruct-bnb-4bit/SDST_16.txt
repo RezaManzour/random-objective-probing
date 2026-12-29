@@ -1,0 +1,24 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n, m = inst["n"], inst["m"]
+    p = inst["p"]
+    setup = inst["setup"]
+    horizon = max(max(p[j][q] for j in range(n)) for q in range(m))
+    
+    starts = {(j, q): model.NewIntVar(0, horizon, f'start_{j}_{q}') for j in range(n) for q in range(m)}
+    
+    for j in range(n):
+        for q in range(m):
+            if q > 0:
+                model.Add(starts[j, q] >= starts[j, q-1] + p[j, q] + sum(setup[q][k][j] for k in range(q)))
+    
+    makespan = model.NewIntVar(0, horizon * n, 'makespan')
+    model.AddMaxEquality(makespan, [starts[j, m-1] + p[j, m-1] for j in range(n)])
+    
+    objective = makespan
+    return model, starts, objective
+```

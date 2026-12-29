@@ -1,0 +1,35 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    model = cp_model.CpModel()
+    
+    # Create start variables
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+    
+    # Add constraints
+    for j in range(n):
+        job = inst["jobs"][j]
+        for k in range(len(job)):
+            machine, duration = job[k]
+            if k > 0:
+                prev_machine, prev_duration = job[k-1]
+                model.Add(starts[(j, k)] >= starts[(j, k-1)] + prev_duration)
+            model.Add(starts[(j, k)] + duration <= horizon)
+    
+    # Objective: minimize the completion time of the last job
+    objective = model.NewIntVar(0, horizon, 'objective')
+    for j in range(n):
+        last_operation = len(inst["jobs"][j]) - 1
+        machine, duration = inst["jobs"][j][last_operation]
+        model.Add(objective >= starts[(j, last_operation)] + duration)
+    
+    return model, starts, objective
+```

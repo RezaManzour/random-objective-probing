@@ -1,0 +1,29 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    horizon = inst["horizon"]
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    
+    # Precedence constraints
+    for i in range(n):
+        for j in inst["succ"][i]:
+            model.Add(starts[j] >= starts[i] + inst["d"][i])
+    
+    # Resource constraints
+    for t in range(horizon + 1):
+        for q in range(inst["m"]):
+            model.Add(sum(inst["dem"][i][q] * model.NewBoolVar(f'activity_{i}_at_{t}')
+                          for i in range(n) if starts[i] <= t and starts[i] + inst["d"][i] > t) <= inst["cap"][q])
+    
+    # Objective: minimize the makespan
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    for i in range(n):
+        model.Add(makespan >= starts[i] + inst["d"][i])
+    
+    objective = makespan
+    
+    return model, starts, objective
+```

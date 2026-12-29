@@ -1,0 +1,52 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    model = cp_model.CpModel()
+    
+    # Variables
+    starts = {}
+    ends = {}
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            machine, duration = inst["jobs"][j][k]
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            end_var = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            starts[(j, k)] = start_var
+            ends[(j, k)] = end_var
+            
+            # Precedence constraints
+            if k > 0:
+                model.Add(start_var >= ends[(j, k-1)])
+            
+            # Release date constraint
+            model.Add(start_var >= inst["r"][j])
+            
+            # Operation duration
+            model.Add(end_var == start_var + duration)
+    
+    # Machine capacity constraints
+    for t in range(horizon + 1):
+        for machine in range(m):
+            busy_intervals = []
+            for j in range(n):
+                for k in range(len(inst["jobs"][j])):
+                    if inst["jobs"][j][k][0] == machine:
+                        busy_intervals.append((starts[(j, k)], ends[(j, k)]))
+            model.Add(cp_model.LinearExpr.Sum([interval[1] - interval[0] for interval in busy_intervals]) <= 1)
+    
+    # Objective
+    tardiness = [0] * n
+    for j in range(n):
+        tardiness[j] = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        model.Add(tardiness[j] == ends[(j, len(inst["jobs"][j]) - 1)] - inst["d"][j]).OnlyEnforceIf(ends[(j, len(inst["jobs"][j]) - 1)] > inst["d"][j])
+    
+    objective = cp_model.LinearExpr.ScalarProduct(tardiness, inst["w"])
+    
+    return model, starts, objective
+```

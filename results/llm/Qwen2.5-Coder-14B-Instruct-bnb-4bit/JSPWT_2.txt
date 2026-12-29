@@ -1,0 +1,43 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    model = cp_model.CpModel()
+    
+    starts = {}
+    ends = {}
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            end_var = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            starts[(j, k)] = start_var
+            ends[(j, k)] = end_var
+            
+            model.Add(start_var >= inst["r"][j])
+            model.Add(end_var == start_var + duration)
+            
+            if k > 0:
+                model.Add(start_var >= ends[(j, k-1)])
+            
+            for other_j in range(n):
+                if other_j != j:
+                    for other_k, (other_machine, other_duration) in enumerate(inst["jobs"][other_j]):
+                        if other_machine == machine:
+                            model.AddNoOverlap([starts[(j, k)], ends[(j, k)], starts[(other_j, other_k)], ends[(other_j, other_k)]])
+    
+    tardiness = []
+    for j in range(n):
+        completion_time = ends[(j, len(inst["jobs"][j]) - 1)]
+        tardiness_j = model.NewIntVar(0, horizon, f'tardiness_{j}')
+        model.Add(tardiness_j == max(0, completion_time - inst["d"][j]))
+        tardiness.append(inst["w"][j] * tardiness_j)
+    
+    objective = sum(tardiness)
+    
+    return model, starts, objective
+```

@@ -1,0 +1,39 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+
+    starts = {}
+    durations = {}
+
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    durations[(j, k, q)] = inst["jobs"][j][k][q]
+                    starts[("a", j, k, q)] = model.NewBoolVar(f'a_{j}_{k}_{q}')
+                else:
+                    durations[(j, k, q)] = 0
+
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+
+            if k > 0:
+                model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + durations[(j, k-1, 0)])
+                for q in range(m):
+                    model.AddImplication(starts[("a", j, k, q)], starts[("s", j, k)] >= starts[("s", j, k-1)] + durations[(j, k-1, q)])
+
+            for q in range(m):
+                model.Add(durations[(j, k, q)] * starts[("a", j, k, q)] == durations[(j, k, q)])
+
+    objective = model.NewIntVar(0, horizon, 'makespan')
+    for j in range(n):
+        model.Add(objective >= starts[("s", j, len(inst["jobs"][j])-1)] + durations[(j, len(inst["jobs"][j])-1, 0)])
+        for q in range(m):
+            model.AddImplication(starts[("a", j, len(inst["jobs"][j])-1, q)], objective >= starts[("s", j, len(inst["jobs"][j])-1)] + durations[(j, len(inst["jobs"][j])-1, q)])
+
+    return model, starts, objective
+```

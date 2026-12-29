@@ -1,0 +1,51 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    model = cp_model.CpModel()
+    
+    # Variables
+    starts = {}
+    end_times = {}
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+            end_time = start_var + duration
+            end_times[(j, k)] = end_time
+    
+    # Precedence constraints
+    for j in range(n):
+        for k in range(len(inst["jobs"][j]) - 1):
+            model.Add(starts[(j, k + 1)] >= end_times[(j, k)])
+    
+    # Release dates
+    for j in range(n):
+        model.Add(starts[(j, 0)] >= inst["r"][j])
+    
+    # Machine capacity constraints
+    machine_intervals = {}
+    for machine in range(m):
+        machine_intervals[machine] = []
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            interval = model.NewIntervalVar(starts[(j, k)], duration, f'interval_{j}_{k}')
+            machine_intervals[machine].append(interval)
+    
+    for machine in range(m):
+        model.AddNoOverlap(machine_intervals[machine])
+    
+    # Objective
+    objective = sum(
+        inst["w"][j] * max(0, end_times[(j, len(inst["jobs"][j]) - 1)] - inst["d"][j])
+        for j in range(n)
+    )
+    
+    return model, starts, objective
+```

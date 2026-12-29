@@ -1,0 +1,46 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    jobs = inst["jobs"]
+    r = inst["r"]
+    d = inst["d"]
+    w = inst["w"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    end_times = {}
+    
+    for j in range(n):
+        for k in range(len(jobs[j])):
+            machine, duration = jobs[j][k]
+            start_var = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start_var
+            end_times[(j, k)] = start_var + duration
+            
+            if k == 0:
+                model.Add(start_var >= r[j])
+            else:
+                model.Add(start_var >= end_times[(j, k-1)])
+                
+            if k < len(jobs[j]) - 1:
+                next_machine, next_duration = jobs[j][k+1]
+                model.AddNoOverlap([end_times[(j, k)], end_times[(j, k+1)]])
+            
+    for j in range(n):
+        model.AddNoOverlap([end_times[(j, k)] for k in range(len(jobs[j]))])
+        
+    tardiness = []
+    for j in range(n):
+        job_end_time = end_times[(j, len(jobs[j]) - 1)]
+        tardiness.append(model.NewIntVar(0, horizon, f'tardiness_{j}'))
+        model.Add(tardiness[j] == cp_model.Max(job_end_time - d[j], 0))
+        
+    objective = sum(w[j] * tardiness[j] for j in range(n))
+    
+    return model, starts, objective
+```

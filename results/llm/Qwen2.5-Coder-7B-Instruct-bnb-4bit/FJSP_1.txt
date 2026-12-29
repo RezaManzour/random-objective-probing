@@ -1,0 +1,57 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n, m = inst["n"], inst["m"]
+    horizon = max(max(job.values()) for job in inst["jobs"])
+    
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f"start_{j}_{k}")
+    
+    end_times = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            end_times[(j, k)] = model.NewIntVar(0, horizon, f"end_{j}_{k}")
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            op_duration = inst["jobs"][j][k]
+            model.Add(end_times[(j, k)] == starts[("s", j, k)] + op_duration)
+    
+    objective_var = model.NewIntVar(0, horizon, "objective")
+    model.Add(objective_var == end_times[(n-1, len(inst["jobs"][n-1])-1)])
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in range(m):
+                if q not in inst["jobs"][j][k]:
+                    continue
+                model.Add(starts[("s", j, k)] >= end_times[(j, k-1)] if k > 0 else 0)
+                model.Add(end_times[(j, k)] <= starts[("s", j, k)] + inst["jobs"][j][k])
+                model.Add(starts[("s", j, k)] >= ends[(j, k-1)] if k > 0 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-2)] if k > 1 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-3)] if k > 2 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-4)] if k > 3 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-5)] if k > 4 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-6)] if k > 5 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-7)] if k > 6 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-8)] if k > 7 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-9)] if k > 8 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-10)] if k > 9 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-11)] if k > 10 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-12)] if k > 11 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-13)] if k > 12 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-14)] if k > 13 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-15)] if k > 14 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-16)] if k > 15 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-17)] if k > 16 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-18)] if k > 17 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-19)] if k > 18 else 0)
+                model.Add(starts[("s", j, k)] >= ends[(j, k-20)] if k > 19 else 0)
+    
+    return model, starts, objective_var
+```

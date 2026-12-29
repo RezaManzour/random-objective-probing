@@ -1,0 +1,36 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    end_times = {}
+    assigns = {}
+    
+    for j in range(inst["n"]):
+        for k in range(len(inst["jobs"][j])):
+            machine = next(iter(inst["jobs"][j][k]))
+            duration = inst["jobs"][j][k][machine]
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f's_{j}_{k}')
+            durations[(j, k)] = duration
+            end_times[(j, k)] = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            
+            for q in range(inst["m"]):
+                assigns[("a", j, k, q)] = model.NewBoolVar(f'a_{j}_{k}_{q}')
+                model.Add(starts[("s", j, k)] + durations[(j, k)] <= end_times[("j", k)])
+                if q == list(inst["jobs"][j][k].keys())[0]:
+                    model.Add(assigns[("a", j, k, q)] == 1)
+                else:
+                    model.Add(end_times[("j", k-1)] <= starts[("s", j, k)]).OnlyEnforceIf(assigns[("a", j, k, q)])
+                model.Add(end_times[("j", k)] == starts[("s", j, k)] + durations[(j, k)]).OnlyEnforceIf(assigns[("a", j, k, q)])
+                
+                # Constraint to ensure exactly one machine is chosen for each operation
+                model.Add(sum(assigns[("a", j, k, q)] for q in range(inst["m"])) == 1)
+                
+    objective = end_times[("j", len(inst["jobs"]) - 1)]
+    
+    return model, starts, objective
+```

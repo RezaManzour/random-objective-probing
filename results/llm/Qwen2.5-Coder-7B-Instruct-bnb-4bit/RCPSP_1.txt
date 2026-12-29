@@ -1,0 +1,27 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    horizon = inst["horizon"]
+    n = inst["n"]
+    m = inst["m"]
+    
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    ends = {i: starts[i] + inst["d"][i] for i in range(n)}
+    demands = {i: [inst["dem"][i][q] for q in range(m)] for i in range(n)}
+    
+    # Add precedence constraints
+    for i in range(n):
+        for succ in inst["succ"][i]:
+            model.Add(starts[succ] >= ends[i])
+    
+    # Add resource constraints
+    for q in range(m):
+        total_demands = model.NewIntVar(0, sum(inst["cap"][q]) * horizon, f'total_demand_{q}')
+        for i in range(n):
+            model.Add(total_demands >= sum(demands[i][q] * (ends[i] - starts[j]) for j in range(i, ends[i])))
+        model.Add(total_demands <= inst["cap"][q])
+    
+    return model, starts, model.NewBoolVar('objective')
+```

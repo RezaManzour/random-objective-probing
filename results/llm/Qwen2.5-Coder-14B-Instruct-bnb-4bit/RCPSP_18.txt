@@ -1,0 +1,36 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    horizon = inst["horizon"]
+    d = inst["d"]
+    succ = inst["succ"]
+    m = inst["m"]
+    cap = inst["cap"]
+    dem = inst["dem"]
+    
+    starts = {}
+    for i in range(n):
+        starts[i] = model.NewIntVar(0, horizon, f'start[{i}]')
+    
+    for i in range(n):
+        for j in succ[i]:
+            model.Add(starts[j] >= starts[i] + d[i])
+    
+    for q in range(m):
+        total_use = []
+        for i in range(n):
+            total_use.append(dem[i][q] * starts[i])
+        model.Add(cp_model.LinearExpr(total_use) <= cap[q] * horizon)
+    
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    for i in range(n):
+        model.Add(makespan >= starts[i] + d[i])
+    
+    objective = makespan
+    
+    return model, starts, objective
+```

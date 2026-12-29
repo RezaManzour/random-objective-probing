@@ -1,0 +1,47 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    # Create variables
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            starts[("s", j, k)] = model.NewIntVar(0, horizon, f"s_{j}_{k}")
+            for q in range(m):
+                if q in inst["jobs"][j][k]:
+                    starts[("a", j, k, q)] = model.NewBoolVar(f"a_{j}_{k}_{q}")
+                else:
+                    starts[("a", j, k, q)] = None
+    
+    # Each operation is assigned to exactly one machine
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            model.AddExactlyOne(starts[("a", j, k, q)] for q in range(m) if starts[("a", j, k, q)] is not None)
+    
+    # Precedence constraints
+    for j in range(n):
+        for k in range(1, len(inst["jobs"][j])):
+            model.Add(starts[("s", j, k)] >= starts[("s", j, k-1)] + sum(
+                inst["jobs"][j][k-1][q] * starts[("a", j, k-1, q)] for q in range(m) if starts[("a", j, k-1, q)] is not None))
+    
+    # Machine capacity constraints
+    for q in range(m):
+        for t in range(horizon):
+            model.Add(sum(
+                inst["jobs"][j][k][q] * starts[("a", j, k, q)] for j in range(n) for k in range(len(inst["jobs"][j])) if starts[("a", j, k, q)] is not None
+                if starts[("s", j, k)] <= t and starts[("s", j, k)] + inst["jobs"][j][k][q] > t
+            ) <= 1)
+    
+    # Objective: minimize the completion time of the last job
+    last_job_completion_time = starts[("s", n-1, len(inst["jobs"][n-1])-1)] + max(
+        inst["jobs"][n-1][len(inst["jobs"][n-1])-1][q] for q in range(m) if starts[("a", n-1, len(inst["jobs"][n-1])-1, q)] is not None
+    )
+    objective = last_job_completion_time
+    
+    return model, starts, objective
+```

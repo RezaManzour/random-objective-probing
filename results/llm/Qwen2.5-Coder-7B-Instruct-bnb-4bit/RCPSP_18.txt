@@ -1,0 +1,30 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n, m = inst["n"], inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    completes = {i: model.NewIntVar(0, horizon, f'complete_{i}') for i in range(n)}
+    objectives = {i: model.NewIntVar(0, horizon, f'objective_{i}') for i in range(n)}
+    
+    for i in range(n):
+        model.Add(completes[i] == starts[i] + inst["d"][i])
+    
+    for i in range(n):
+        for q in range(m):
+            model.Add(sum(model.NewBoolVar(f'used_{i}_{q}_{j}') for j in range(inst["d"][i])) <= inst["cap"][q])
+    
+    for i in range(n):
+        for j in inst["succ"][i]:
+            model.Add(starts[j] >= completes[i])
+    
+    max_complete = model.NewIntVar(0, horizon, 'max_complete')
+    for i in range(n):
+        model.Add(max_complete >= completes[i])
+    
+    return model, starts, max_complete
+```

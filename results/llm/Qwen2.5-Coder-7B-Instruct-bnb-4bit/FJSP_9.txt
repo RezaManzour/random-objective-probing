@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    end_times = {}
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            for q in inst["jobs"][j][k]:
+                starts[("s", j, k)] = model.NewIntVar(0, horizon, f's{j}_{k}_{q}')
+                durations[(j, k, q)] = inst["jobs"][j][k][q]
+                end_times[(j, k, q)] = model.NewIntVar(0, horizon, f'e{j}_{k}_{q}')
+                
+                # Machine availability constraints
+                for p in range(m):
+                    if p != q:
+                        model.Add(end_times[(j, k, p)] <= starts[("s", j, k)])
+                
+                # Start time constraints
+                if k > 0:
+                    model.Add(starts[("s", j, k)] >= end_times[("e", j, k-1, q)])
+                
+                # End time constraint
+                model.Add(end_times[(j, k, q)] == starts[("s", j, k)] + durations[(j, k, q)])
+    
+    objective = model.NewIntVar(0, horizon, 'objective')
+    model.AddMaxEquality(objective, [end_times[(n-1, len(inst["jobs"][n-1])-1, q)] for q in range(m)])
+    
+    return model, starts, objective
+```

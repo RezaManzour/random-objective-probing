@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    d = inst["d"]
+    succ = inst["succ"]
+    m = inst["m"]
+    cap = inst["cap"]
+    dem = inst["dem"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    for i in range(n):
+        starts[i] = model.NewIntVar(0, horizon, f'start_{i}')
+    
+    for i in range(n):
+        for j in succ[i]:
+            model.Add(starts[j] >= starts[i] + d[i])
+    
+    for q in range(m):
+        for t in range(horizon - d[0] + 1):
+            demand_at_t = []
+            for i in range(n):
+                if d[i] > 0:
+                    demand_at_t.append(dem[i][q])
+            model.Add(sum([demand_at_t[k] for k in range(n) if starts[k] <= t and starts[k] + d[k] > t]) <= cap[q])
+    
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    for i in range(n):
+        model.Add(makespan >= starts[i] + d[i])
+    
+    objective = makespan
+    
+    return model, starts, objective
+```

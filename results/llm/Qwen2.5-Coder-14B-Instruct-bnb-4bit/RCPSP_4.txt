@@ -1,0 +1,42 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    d = inst["d"]
+    succ = inst["succ"]
+    m = inst["m"]
+    cap = inst["cap"]
+    dem = inst["dem"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    end_times = {}
+    
+    for i in range(n):
+        starts[i] = model.NewIntVar(0, horizon, f'start_{i}')
+        end_times[i] = starts[i] + d[i]
+    
+    # Successor constraints
+    for i in range(n):
+        for j in succ[i]:
+            model.Add(starts[j] >= end_times[i])
+    
+    # Resource constraints
+    for q in range(m):
+        for t in range(horizon + 1):
+            usage = sum(dem[i][q] * model.NewBoolVar(f'activity_{i}_uses_resource_{q}_at_time_{t}')
+                        for i in range(n) if starts[i] <= t and end_times[i] > t)
+            model.Add(usage <= cap[q])
+    
+    # Objective: minimize project completion time
+    makespan = model.NewIntVar(0, horizon, 'makespan')
+    for i in range(n):
+        model.Add(makespan >= end_times[i])
+    
+    objective = makespan
+    
+    return model, starts, objective
+```

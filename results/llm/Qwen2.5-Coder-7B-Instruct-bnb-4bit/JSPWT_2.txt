@@ -1,0 +1,38 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    end_times = {}
+    
+    for j in range(n):
+        for k, (machine, duration) in enumerate(inst["jobs"][j]):
+            starts[(j, k)] = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            durations[(j, k)] = duration
+            end_times[(j, k)] = model.NewIntVar(0, horizon, f'end_{j}_{k}')
+            model.Add(end_times[(j, k)] == starts[(j, k)] + durations[(j, k)])
+            
+            if k > 0:
+                model.Add(starts[(j, k)] >= end_times[(j, k-1)])
+                
+            if j > 0:
+                model.Add(starts[(j, k)] >= inst["r"][j])
+                
+    tardiness = model.NewIntVar(0, horizon * n, 'tardiness')
+    model.Add(tardiness >= end_times[(n-1, len(inst["jobs"][n-1])-1)] - inst["d"][n-1])
+    
+    for j in range(n-1):
+        model.Add(tardiness >= end_times[(j, len(inst["jobs"][j])-1)] - inst["d"][j])
+        
+    objective = model.NewIntVar(0, horizon * n, 'objective')
+    model.Add(objective == sum(inst["w"][j] * max(0, end_times[(j, len(inst["jobs"][j])-1)] - inst["d"][j]) for j in range(n)))
+    
+    return model, starts, objective
+```

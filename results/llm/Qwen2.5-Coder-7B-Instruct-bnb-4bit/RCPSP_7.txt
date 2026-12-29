@@ -1,0 +1,39 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    horizon = inst["horizon"]
+    m = inst["m"]
+    
+    # Create start variables for each activity
+    starts = {i: model.NewIntVar(0, horizon, f'start_{i}') for i in range(n)}
+    
+    # Create end variables for each activity
+    ends = {i: model.NewIntVar(0, horizon, f'end_{i}') for i in range(n)}
+    
+    # Create resource usage variables
+    resource_usage = [[model.NewIntVar(0, inst["cap"][q], f'res_q{q}_a{i}') for i in range(n)] for q in range(m)]
+    
+    # Constraint: each activity ends at start + duration
+    for i in range(n):
+        model.Add(ends[i] == starts[i] + inst["d"][i])
+    
+    # Constraint: resource usage does not exceed capacity
+    for q in range(m):
+        for t in range(horizon):
+            model.Add(sum(resource_usage[q][i] for i in range(n) if starts[i].Contains(t))) <= inst["cap"][q]
+    
+    # Constraint: successors can start only after predecessor finishes
+    for i in range(n):
+        for j in inst["succ"][i]:
+            model.Add(starts[j] >= ends[i])
+    
+    # Objective: minimize project completion time (last end time)
+    objective = model.NewIntVar(0, horizon, 'completion_time')
+    model.AddMaxEquality(objective, [ends[i] for i in range(n)])
+    
+    return model, starts, objective
+```

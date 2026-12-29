@@ -1,0 +1,45 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    
+    n = inst["n"]
+    m = inst["m"]
+    horizon = inst["horizon"]
+    
+    # Create start variables
+    starts = {}
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            start = model.NewIntVar(0, horizon, f'start_{j}_{k}')
+            starts[(j, k)] = start
+    
+    # Add precedence constraints within each job
+    for j in range(n):
+        for k in range(1, len(inst["jobs"][j])):
+            machine, duration = inst["jobs"][j][k]
+            prev_machine, prev_duration = inst["jobs"][j][k-1]
+            model.Add(starts[(j, k)] >= starts[(j, k-1)] + prev_duration)
+    
+    # Add no-overlap constraints between jobs on the same machine
+    for machine in range(m):
+        intervals = []
+        for j in range(n):
+            for k in range(len(inst["jobs"][j])):
+                if inst["jobs"][j][k][0] == machine:
+                    machine, duration = inst["jobs"][j][k]
+                    end = starts[(j, k)] + duration
+                    interval = model.NewIntervalVar(starts[(j, k)], duration, end, f'interval_{j}_{k}')
+                    intervals.append(interval)
+        
+        model.AddNoOverlap(intervals)
+    
+    # Objective: minimize the completion time of the last job
+    last_job = inst["jobs"][-1][-1][0]
+    last_operation = len(inst["jobs"][-1]) - 1
+    end_time_last_job = starts[(n-1, last_operation)] + inst["jobs"][-1][-1][1]
+    objective = end_time_last_job
+    
+    return model, starts, objective
+```

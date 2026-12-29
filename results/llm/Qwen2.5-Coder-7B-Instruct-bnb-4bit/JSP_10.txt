@@ -1,0 +1,30 @@
+```python
+from ortools.sat.python import cp_model
+
+def build(inst):
+    model = cp_model.CpModel()
+    n, m = inst["n"], inst["m"]
+    horizon = inst["horizon"]
+    
+    starts = {}
+    durations = {}
+    ends = {}
+    
+    for j in range(n):
+        for k in range(len(inst["jobs"][j])):
+            op_machine, op_duration = inst["jobs"][j][k]
+            starts[(j, k)] = model.NewIntVar(0, horizon, f"start_{j}_{k}")
+            durations[(j, k)] = model.NewIntVar(0, horizon, f"dur_{j}_{k}")
+            ends[(j, k)] = model.NewIntVar(0, horizon, f"end_{j}_{k}")
+            
+            if k > 0:
+                model.Add(ends[(j, k-1)] <= starts[(j, k)])
+            model.Add(starts[(j, k)] + op_duration == ends[(j, k)])
+            
+            if k == len(inst["jobs"][j]) - 1:
+                model.Add(end_var <= ends[(j, k)])
+                
+    objective = end_var
+    
+    return model, starts, objective
+```
