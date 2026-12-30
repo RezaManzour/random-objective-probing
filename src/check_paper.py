@@ -20,7 +20,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     from stats import *
 import llm_analyze as LA
 from models import FAULTS
-from table5_ci import table5
+from table5_ci import equal_time, table5
 
 C = []  # (place, text that the paper must contain)
 
@@ -205,6 +205,21 @@ for si, sn in ((0, "S"), (1, "M")):
         )
 for si in (0, 1):
     c("Table V", "%.1f points [%.1f, %.1f]" % table5(si)["difference"])
+bu = json.load(open("../results/budget.json"))
+q = [equal_time(s) for s in (0, 1)]
+n = [[x["checks"] for x in bu if x["si"] == s] for s in (0, 1)]
+assert [len(x) for x in n] == [367, 239] and max(map(max, n)) == 1000
+assert all("%.1f" % x["probes"][0] == "94.6" for x in q)
+c(
+    "Equal time",
+    f"median of {np.median(n[0]):.0f} checks on small and {np.median(n[1]):.0f} on medium",
+)
+c("Equal time", "exposes %.1f%% and %.1f%%, against 94.6%%" % tuple(x["injection"][0] for x in q))
+c("Equal time", *("%.1f points [%.1f, %.1f]" % x["difference"] for x in q))
+c("Abstract", "injection reaches %.1f percent" % q[0]["injection"][0])
+ms = json.load(open("../results/missed.json"))
+assert ms["outside"] == 0
+c("RQ2", f"we drew {ms['inside']} schedules", f"above {1 - 0.05**0.1:.2f} at the 95% level")
 mp = json.load(open("../results/more_probes.json"))
 h = sorted(x[4] for x in mp)
 assert h[0] == 0 < h[1]

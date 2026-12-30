@@ -20,6 +20,7 @@ A generated scheduling model is often accepted because it reaches the known opti
 | Faulty models accepted by value matching on one instance | 24.3% (small), 14.6% (medium), 8.8% (large) |
 | Silent constraint errors exposed by ten random probes | 94.6% on small and on medium instances |
 | The same errors exposed by constraint injection (our implementation, ten checks) | 78.7% (small), 63.2% (medium) |
+| The same errors at equal solve time instead of equal calls | injection 98.1% and 97.5%, probing 94.6% (differences not clearly above zero) |
 | Silent constraint errors exposed by three probes at the largest size | 144 of 152 |
 | 39 silent constraint errors on 20 published FJSP instances (three probes, ten injection checks) | probing 31, injection 29, checker 7 |
 | 13 silent constraint errors on 11 published JSP instances | probing 3 (29 of 33 reference probes hit the 60 s limit), injection 7, checker 7 |
@@ -56,7 +57,7 @@ To compare the paper with the raw results, put the Word file next to this README
 python check_paper.py ../IICAI2027_paper.docx
 ```
 
-It recomputes 89 statements and table rows from `results/` and must end with `0 mismatches`. Without a file name it prints the recomputed values.
+It recomputes 96 statements and table rows from `results/` and must end with `0 mismatches`. Without a file name it prints the recomputed values.
 
 ## Tests
 
@@ -74,7 +75,9 @@ Run everything from `src/`.
 |---|---|
 | Tables III and IV, Fig. 1 numbers, ablation, solve times | `python analyze.py` |
 | Significance tests, Table V, main results on published JSP instances | `python stats.py` |
-| Intervals for the comparison in Table V | `python table5_ci.py` |
+| Intervals for the comparisons in Table V and at equal solve time | `python table5_ci.py` |
+| Injection with the solve time of ten probes (about 8 minutes on 3 cores; depends on timing) | `python budget.py` |
+| The one case that 210 probes missed | `python missed.py` |
 | Fig. 1 (run `analyze.py` first; written to `paper/fig1.png`) | `python figure.py` |
 | Table VI, from the stored verdicts | `python llm_analyze.py` |
 | Handwritten versions of the silent LLM errors | `python llm_transcribe.py` |
