@@ -57,9 +57,24 @@ def equal_time(si, draws=4000, seed=7):
     return dict(zip(("probes", "injection", "difference"), zip(rates(m), low, high)))
 
 
+def total_time(si, n):
+    """Share of the errors exposed by injection when n candidates share an instance and preparation counts for both."""
+    rec = [x for x in json.load(open("../results/budget.json")) if x["si"] == si]
+    prep = {(x["f"], x["si"], x["seed"]): x for x in json.load(open("../results/wallclock.json"))}
+    hit = 0
+    for x in rec:
+        w = prep[x["f"], si, x["seed"]]
+        budget = w["probe"] / n + sum(x["probe_t"])
+        checks = budget / (w["inj"] / 10 / n + x["inj_t"] / x["checks"])
+        hit += x["first"] is not None and x["first"] + 1 <= checks
+    return 100 * hit / len(rec)
+
+
 if __name__ == "__main__":
     for si, name in enumerate("SM"):
         for k, v in table5(si).items():
             print(name, k, "%.1f [%.1f, %.1f]" % v)
         for k, v in equal_time(si).items():
             print(name, "equal time", k, "%.1f [%.1f, %.1f]" % v)
+        for n in (1, 2, 5, 10, 20, 50, 100):
+            print(name, "total time,", n, "candidates: injection %.1f" % total_time(si, n))

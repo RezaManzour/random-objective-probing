@@ -9,6 +9,7 @@ import contextlib
 import glob
 import io
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
@@ -20,7 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     from stats import *
 import llm_analyze as LA
 from models import FAULTS
-from table5_ci import equal_time, table5
+from table5_ci import equal_time, table5, total_time
 
 C = []  # (place, text that the paper must contain)
 
@@ -217,6 +218,12 @@ c(
 c("Equal time", "exposes %.1f%% and %.1f%%, against 94.6%%" % tuple(x["injection"][0] for x in q))
 c("Equal time", *("%.1f points [%.1f, %.1f]" % x["difference"] for x in q))
 c("Abstract", "injection reaches %.1f percent" % q[0]["injection"][0])
+c(
+    "Equal time",
+    "exposes only %.1f%% and %.1f%% in the same total" % tuple(total_time(s, 1) for s in (0, 1)),
+)
+over = [next(n for n in range(1, 200) if total_time(s, n) > 94.6) for s in (0, 1)]
+c("Equal time", f"about {over[0]} candidates share a small", f"about {over[1]} share a medium")
 ms = json.load(open("../results/missed.json"))
 assert ms["outside"] == 0
 c("RQ2", f"we drew {ms['inside']} schedules", f"above {1 - 0.05**0.1:.2f} at the 95% level")
@@ -334,6 +341,10 @@ for lab, t in (("V", "V"), ("V+C", "V+C"), ("V+RP", "V+RP9")):
         + "|".join("%.1f" % (100 * x["accepted"] / x["pairs"]) for x in u),
     )
 assert LA.summary(LA.OK)["V"]["accepted_everywhere"] == 6
+API = "ortools|CpModel|BoundedLinear|oolean literal|Literal|incompatible (function|constructor)"
+err = [bool(re.search(API, r["err"])) for r in LA.R if r["status"] == "crash"]
+c("RQ4", f"{len(err)} stop with an exception", f"{sum(err)} come from misuse of the solver")
+c("RQ4", f"and {len(err) - sum(err)} from ordinary programming errors")
 # --- ablation and cost
 w = json.load(open("../results/weights.json"))
 z = [[pc([any(o[5][i]) for o in w if o[1] == s]) for i in (0, 1, 2)] for s in (0, 1)]
